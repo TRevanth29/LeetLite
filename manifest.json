@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "LeetSimple",
+  "version": "0.0.1",
+  "description": "Simplify LeetCode problem statements.",
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/problems/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ]
+}
