@@ -1,0 +1,74 @@
+{
+  "title": "Two Sum",
+  "topic": "Arrays",
+  "order": 7,
+  "steps": [
+    {
+      "heading": "Pick two different slots",
+      "caption": "The large numbers are values. The small numbers underneath are their positions, starting at zero. Pick two slots whose values total eight.",
+      "label": "Input",
+      "values": [
+        4,
+        3,
+        8,
+        5
+      ],
+      "fact": "Target = 8",
+      "indices": true
+    },
+    {
+      "heading": "Can we use four twice?",
+      "caption": "Four plus four makes eight, but there is only one slot holding four. You cannot pick that same slot twice.",
+      "label": "Input",
+      "values": [
+        4,
+        3,
+        8,
+        5
+      ],
+      "fact": "4 + 4 = 8 • same slot twice",
+      "indices": true,
+      "reject": [
+        0
+      ]
+    },
+    {
+      "heading": "Try two separate slots",
+      "caption": "Three and five live in different slots. Together they make exactly eight.",
+      "label": "Input",
+      "values": [
+        4,
+        3,
+        8,
+        5
+      ],
+      "fact": "3 + 5 = 8",
+      "indices": true,
+      "focus": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "Read the small numbers",
+      "caption": "Three sits at position one and five sits at position three. Return those two positions in either order.",
+      "label": "Input",
+      "values": [
+        4,
+        3,
+        8,
+        5
+      ],
+      "fact": "Return [1, 3]",
+      "indices": true,
+      "focus": [
+        1,
+        3
+      ],
+      "dim": [
+        0,
+        2
+      ]
+    }
+  ]
+}

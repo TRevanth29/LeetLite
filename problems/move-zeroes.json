@@ -1,0 +1,76 @@
+{
+  "title": "Move Zeroes",
+  "topic": "Arrays",
+  "order": 3,
+  "steps": [
+    {
+      "heading": "Treat zeros as empty seats",
+      "caption": "The numbers six, two and seven are people in a line. Move all empty seats to the end.",
+      "label": "Input",
+      "values": [
+        0,
+        6,
+        0,
+        2,
+        7
+      ],
+      "fact": "2 empty seats",
+      "focus": [
+        0,
+        2
+      ]
+    },
+    {
+      "heading": "Keep the queue in order",
+      "caption": "Six was ahead of two. Sorting the people would change their order, even if all the zeros ended up at the back.",
+      "label": "A tempting mistake",
+      "values": [
+        2,
+        6,
+        7,
+        0,
+        0
+      ],
+      "fact": "Invalid • 2 jumped ahead",
+      "reject": [
+        0,
+        1
+      ]
+    },
+    {
+      "heading": "Close the gaps",
+      "caption": "Slide the people together in their original order. Every person still has the same neighbours in the queue.",
+      "label": "People first",
+      "values": [
+        6,
+        2,
+        7,
+        0,
+        0
+      ],
+      "fact": "6 → 2 → 7",
+      "focus": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Leave both zeros behind",
+      "caption": "The input array itself should now end with two zeros. You keep all five slots.",
+      "label": "Final array",
+      "values": [
+        6,
+        2,
+        7,
+        0,
+        0
+      ],
+      "fact": "Update in place • no return value",
+      "focus": [
+        3,
+        4
+      ]
+    }
+  ]
+}

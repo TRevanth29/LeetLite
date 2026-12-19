@@ -1,0 +1,78 @@
+{
+  "title": "Pascal’s Triangle",
+  "topic": "Arrays",
+  "order": 19,
+  "steps": [
+    {
+      "heading": "Start with one row",
+      "caption": "Build the first four rows of a number triangle. The top row contains just one.",
+      "label": "Row 1",
+      "values": [
+        1
+      ],
+      "fact": "Requested rows = 4"
+    },
+    {
+      "heading": "Put ones on both edges",
+      "caption": "Every row has one more entry than the previous row. The second row consists entirely of edges.",
+      "label": "Row 2",
+      "values": [
+        1,
+        1
+      ],
+      "fact": "[1, 1]",
+      "focus": [
+        0,
+        1
+      ]
+    },
+    {
+      "heading": "Fill an inside position",
+      "caption": "The middle number in row three comes from the two neighbours above it. One plus one gives two.",
+      "label": "Row 3",
+      "values": [
+        1,
+        2,
+        1
+      ],
+      "fact": "1 + 1 = 2",
+      "focus": [
+        1
+      ]
+    },
+    {
+      "heading": "Use both pairs above",
+      "caption": "The previous row was one, two, one. The two inside positions now hold one plus two and two plus one.",
+      "label": "Row 4",
+      "values": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "fact": "1 + 2 = 3  •  2 + 1 = 3",
+      "focus": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Return all four rows",
+      "caption": "Keep every row you built. The output is a list containing four separate lists, including the top one.",
+      "label": "Last row of the result",
+      "values": [
+        1,
+        3,
+        3,
+        1
+      ],
+      "fact": "[[1], [1,1], [1,2,1], [1,3,3,1]]",
+      "focus": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

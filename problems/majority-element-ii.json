@@ -1,0 +1,88 @@
+{
+  "title": "Majority Element II",
+  "topic": "Arrays",
+  "order": 20,
+  "steps": [
+    {
+      "heading": "Set the vote threshold",
+      "caption": "Seven votes were cast. A number qualifies if it appears more than the whole number part of seven divided by three.",
+      "label": "Input",
+      "values": [
+        2,
+        8,
+        2,
+        5,
+        8,
+        2,
+        8
+      ],
+      "fact": "More than 2 votes"
+    },
+    {
+      "heading": "Check the twos",
+      "caption": "Two received three votes. That clears the threshold.",
+      "label": "Input",
+      "values": [
+        2,
+        8,
+        2,
+        5,
+        8,
+        2,
+        8
+      ],
+      "fact": "3 > 2 • qualifies",
+      "focus": [
+        0,
+        2,
+        5
+      ]
+    },
+    {
+      "heading": "Check the eights",
+      "caption": "Eight also received three votes. More than one value can qualify here.",
+      "label": "Input",
+      "values": [
+        2,
+        8,
+        2,
+        5,
+        8,
+        2,
+        8
+      ],
+      "fact": "3 > 2 • qualifies",
+      "focus": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "heading": "Include every qualifying value",
+      "caption": "Five received just one vote. Return the two winners once each.",
+      "label": "Input",
+      "values": [
+        2,
+        8,
+        2,
+        5,
+        8,
+        2,
+        8
+      ],
+      "fact": "Return [2, 8]",
+      "focus": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "dim": [
+        3
+      ]
+    }
+  ]
+}

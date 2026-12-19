@@ -1,0 +1,77 @@
+{
+  "title": "Majority Element",
+  "topic": "Arrays",
+  "order": 9,
+  "steps": [
+    {
+      "heading": "Think of votes",
+      "caption": "Each entry is a vote. One candidate is guaranteed to have more than half of all votes.",
+      "label": "Input",
+      "values": [
+        7,
+        2,
+        7,
+        2,
+        7
+      ],
+      "fact": "5 votes • more than 2.5 needed"
+    },
+    {
+      "heading": "Count votes for two",
+      "caption": "Two appears twice. Two votes fall short of a majority.",
+      "label": "Input",
+      "values": [
+        7,
+        2,
+        7,
+        2,
+        7
+      ],
+      "fact": "2 votes < 2.5",
+      "reject": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "Count votes for seven",
+      "caption": "Three votes belong to seven. That is more than half the group.",
+      "label": "Input",
+      "values": [
+        7,
+        2,
+        7,
+        2,
+        7
+      ],
+      "fact": "3 votes > 2.5",
+      "focus": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "heading": "Return the winner",
+      "caption": "The winner has three votes and the winning candidate is seven. Return the candidate’s number.",
+      "label": "Input",
+      "values": [
+        7,
+        2,
+        7,
+        2,
+        7
+      ],
+      "fact": "Return 7",
+      "focus": [
+        0,
+        2,
+        4
+      ],
+      "dim": [
+        1,
+        3
+      ]
+    }
+  ]
+}

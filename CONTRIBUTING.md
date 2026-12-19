@@ -1,0 +1,30 @@
+# Add a walkthrough
+
+Pick a problem from Striver’s A2Z sheet that has a matching LeetCode page. Write your own example, text and diagrams. Explain the task and common mistakes without giving away the algorithm. Include the A2Z topic and LeetCode link in the pull request.
+
+## One file per problem
+
+Copy `problems/two-sum.json` or `problems/rotate-image.json` to `problems/<slug>.json`. The slug is the part of the URL after `/problems/` and before the next slash. The extension discovers files automatically. Use a unique positive `order` number for the catalogue, a short `topic`, a `title` and at least two `steps`.
+
+Each step is a complete picture. The player moves tiles of equal value from their previous positions. Duplicate values are matched by occurrence from left to right. Choose small inputs so every tile is legible on a narrow screen.
+
+```json
+{
+  "heading": "Which two positions work?",
+  "caption": "Three and five are in different slots. Together they make eight.",
+  "label": "Input",
+  "values": [4, 3, 8, 5],
+  "indices": true,
+  "focus": [1, 3],
+  "dim": [0, 2],
+  "fact": "3 + 5 = 8"
+}
+```
+
+- Use a brief heading, a label for the board and a fact showing the key calculation or result. Write the caption as a sentence someone could read aloud. Captions should explain every change without relying on colour.
+- Fill `values` with numbers or short strings. The default board is a single row. For a matrix, flatten the rows and specify `columns` between 1 and 9. Rows must be complete.
+- Optional `focus`, `reject` and `dim` lists contain zero-based positions. They mark selected, invalid and background tiles respectively. Each position can occur in only one list. Set `indices` to true to label a single row.
+- Start with the goal, show a concrete choice, explain one tricky rule and end with the expected output or mutation. Check examples by hand, especially repeated values, ties and boundary cases.
+- Run `node tests/validate.mjs`, then reload the unpacked extension and refresh the problem page. Try stepping backwards, replaying and switching to the original. Submit the JSON file in a pull request.
+
+A new layout such as a tree or graph will need a shared renderer and validation support before contributors can use it in JSON.

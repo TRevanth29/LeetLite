@@ -1,0 +1,75 @@
+{
+  "title": "4Sum",
+  "topic": "Arrays",
+  "order": 22,
+  "steps": [
+    {
+      "heading": "Fill four slots",
+      "caption": "Choose four different positions whose values add up to ten. List every unique combination of values.",
+      "label": "Input",
+      "values": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fact": "Target = 10"
+    },
+    {
+      "heading": "Repeats need separate slots",
+      "caption": "These two ones occupy separate positions. Together with three and five they total ten.",
+      "label": "Input",
+      "values": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fact": "1 + 1 + 3 + 5 = 10",
+      "focus": [
+        0,
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "heading": "Try a different combination",
+      "caption": "One, two, three and four also work. Picking the other one would give exactly the same group of values.",
+      "label": "Input",
+      "values": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fact": "1 + 2 + 3 + 4 = 10",
+      "focus": [
+        0,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "heading": "Return distinct groups",
+      "caption": "Changing the order of a group never creates another answer. This input has two unique groups.",
+      "label": "Input",
+      "values": [
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "fact": "[[1,1,3,5], [1,2,3,4]]"
+    }
+  ]
+}

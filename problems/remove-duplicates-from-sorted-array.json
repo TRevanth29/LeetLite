@@ -1,0 +1,83 @@
+{
+  "title": "Remove Duplicates from Sorted Array",
+  "topic": "Arrays",
+  "order": 1,
+  "steps": [
+    {
+      "heading": "Make a guest list",
+      "caption": "Each number is a guest ID. Some guests signed in twice. Keep one entry for each guest, in sorted order.",
+      "label": "Input",
+      "values": [
+        1,
+        1,
+        2,
+        2,
+        5
+      ],
+      "fact": "5 entries • 3 guests"
+    },
+    {
+      "heading": "Keep the first copy",
+      "caption": "Both ones refer to the same guest. Only one of them belongs on the final list.",
+      "label": "Input",
+      "values": [
+        1,
+        1,
+        2,
+        2,
+        5
+      ],
+      "fact": "Keep one 1",
+      "focus": [
+        0
+      ],
+      "reject": [
+        1
+      ]
+    },
+    {
+      "heading": "Use the front of this array",
+      "caption": "Move the unique values into the first three slots of the same array. The remaining slots can hold anything.",
+      "label": "One valid final array",
+      "values": [
+        1,
+        2,
+        5,
+        2,
+        5
+      ],
+      "fact": "Only the first 3 slots count",
+      "focus": [
+        0,
+        1,
+        2
+      ],
+      "dim": [
+        3,
+        4
+      ]
+    },
+    {
+      "heading": "Return the length",
+      "caption": "The judge checks the first three entries. Tell it how many entries to read by returning three.",
+      "label": "One valid final array",
+      "values": [
+        1,
+        2,
+        5,
+        2,
+        5
+      ],
+      "fact": "Return 3",
+      "focus": [
+        0,
+        1,
+        2
+      ],
+      "dim": [
+        3,
+        4
+      ]
+    }
+  ]
+}

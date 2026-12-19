@@ -1,0 +1,64 @@
+{
+  "title": "Set Mismatch",
+  "topic": "Arrays",
+  "order": 25,
+  "steps": [
+    {
+      "heading": "Check the numbered badges",
+      "caption": "A group of four should have badges one through four exactly once. One badge number was replaced by another.",
+      "label": "Input",
+      "values": [
+        4,
+        2,
+        1,
+        2
+      ],
+      "fact": "Expected • 1, 2, 3, 4"
+    },
+    {
+      "heading": "Find the duplicate",
+      "caption": "Two people have badge two. This is the number that appears twice.",
+      "label": "Input",
+      "values": [
+        4,
+        2,
+        1,
+        2
+      ],
+      "fact": "Duplicate = 2",
+      "focus": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "Find the missing badge",
+      "caption": "One and four are present. Three is the only expected number that never appears.",
+      "label": "Badges by expected position",
+      "values": [
+        1,
+        2,
+        "?",
+        4
+      ],
+      "fact": "Missing = 3",
+      "focus": [
+        2
+      ]
+    },
+    {
+      "heading": "Put the answers in order",
+      "caption": "Return the duplicated number first and the absent number second. The order of this pair matters.",
+      "label": "Duplicate • missing",
+      "values": [
+        2,
+        3
+      ],
+      "fact": "Return [2, 3]",
+      "focus": [
+        0,
+        1
+      ]
+    }
+  ]
+}

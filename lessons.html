@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LeetSimple lessons</title>
+  <style>
+    :root { color-scheme: light dark; --accent: light-dark(#086b59,#7de6cb); }
+    body { margin:0; width:340px; font:14px/1.4 system-ui,sans-serif; }
+    header { padding:16px; }
+    h1 { font-size:20px; letter-spacing:-.6px; margin:0; color:var(--accent); }
+    p { margin:5px 0 12px; }
+    input { box-sizing:border-box; width:100%; padding:9px; border:1px solid #8b9999;
+      border-radius:8px; font:inherit; }
+    #list { max-height:390px; overflow:auto; padding:0 8px 8px; }
+    a { display:flex; padding:10px; gap:10px; border-radius:8px; color:inherit;
+      align-items:baseline; text-decoration:none; }
+    a:hover,a:focus-visible { background:#4cc7ae24; }
+    span { color:var(--accent); font:600 12px monospace; }
+  </style>
+  <script defer src="lessons.js"></script>
+</head>
+<body>
+  <header>
+    <h1>LeetSimple</h1>
+    <p id="status" role="status">Loading lessons…</p>
+    <input type="search" aria-label="Search lessons" placeholder="Find a problem" autofocus>
+  </header>
+  <div id="list"></div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "title": "Max Consecutive Ones",
+  "topic": "Arrays",
+  "order": 5,
+  "steps": [
+    {
+      "heading": "Look for a streak",
+      "caption": "Imagine one means a win and zero means a loss. How many wins happened in a row at best?",
+      "label": "Input",
+      "values": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "fact": "1 = win • 0 = loss"
+    },
+    {
+      "heading": "A loss ends a streak",
+      "caption": "The first two wins form a streak of two. The loss in slot three breaks it.",
+      "label": "Input",
+      "values": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "fact": "First streak = 2",
+      "focus": [
+        0,
+        1
+      ],
+      "reject": [
+        2
+      ]
+    },
+    {
+      "heading": "Compare the next run",
+      "caption": "The next three wins are neighbours. A loss separates them from the last win.",
+      "label": "Input",
+      "values": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "fact": "Longest so far = 3",
+      "focus": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "heading": "Report the length",
+      "caption": "The streak lengths are two, three and one. Return the length of the longest one.",
+      "label": "Input",
+      "values": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "fact": "Return 3",
+      "focus": [
+        3,
+        4,
+        5
+      ],
+      "dim": [
+        0,
+        1,
+        2,
+        6,
+        7
+      ]
+    }
+  ]
+}

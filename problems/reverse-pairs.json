@@ -1,0 +1,72 @@
+{
+  "title": "Reverse Pairs",
+  "topic": "Arrays",
+  "order": 26,
+  "steps": [
+    {
+      "heading": "Look to the right",
+      "caption": "Pick an earlier slot and a later slot. The earlier value must be strictly greater than twice the later value.",
+      "label": "Input",
+      "values": [
+        6,
+        3,
+        2,
+        1
+      ],
+      "fact": "left > 2 × right",
+      "indices": true
+    },
+    {
+      "heading": "Equality fails",
+      "caption": "Six is exactly twice three. The rule requires strictly more, so this pair does not count.",
+      "label": "Input",
+      "values": [
+        6,
+        3,
+        2,
+        1
+      ],
+      "fact": "6 = 2 × 3 • invalid",
+      "indices": true,
+      "reject": [
+        0,
+        1
+      ]
+    },
+    {
+      "heading": "Count pairs starting with six",
+      "caption": "Six beats double two and double one. These are separate pairs because they end at different positions.",
+      "label": "Input",
+      "values": [
+        6,
+        3,
+        2,
+        1
+      ],
+      "fact": "(6, 2) and (6, 1) • count 2",
+      "indices": true,
+      "focus": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "Check the remaining starts",
+      "caption": "Three beats double one. Two only equals double one. We have one more valid pair, bringing the total to three.",
+      "label": "Input",
+      "values": [
+        6,
+        3,
+        2,
+        1
+      ],
+      "fact": "3 > 2 × 1 • return 3",
+      "indices": true,
+      "focus": [
+        1,
+        3
+      ]
+    }
+  ]
+}

@@ -1,13 +1,14 @@
 {
   "manifest_version": 3,
   "name": "LeetSimple",
-  "version": "0.0.1",
-  "description": "Simplify LeetCode problem statements.",
-  "content_scripts": [
-    {
-      "matches": ["https://leetcode.com/problems/*"],
-      "js": ["content.js"],
-      "css": ["styles.css"]
-    }
-  ]
+  "version": "0.1.0",
+  "description": "Switch from a LeetCode problem statement to an illustrated, step-by-step explanation.",
+  "action": { "default_popup": "lessons.html", "default_title": "Browse LeetSimple lessons" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://leetcode.com/*"],
+    "js": ["player.js", "content.js"],
+    "css": ["styles.css"],
+    "run_at": "document_idle"
+  }]
 }
