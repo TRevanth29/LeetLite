@@ -9,16 +9,38 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = """
 <!doctype html>
-<html class="light"><body style="font: 15px system-ui">
-<main style="max-width:480px;margin:auto">
-  <h2>Practice problem</h2>
-  <div data-track-load="description_content">
+<html class="light"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; font:14px/1.5 Helvetica,Arial,sans-serif; color:#262626; }
+  .dark body { background:#262626; color:#eff1f6 }
+  main { max-width:600px; margin:auto; padding:20px 16px; display:flex; flex-direction:column; gap:16px }
+  h2 { font-size:24px; line-height:32px; margin:0 }
+  #actions { display:flex; gap:4px }
+  #actions div { display:inline-flex; align-items:center; gap:4px; padding:4px 8px; font:12px/16px Arial;
+    white-space:nowrap; border-radius:99px; background:rgba(0,0,0,.06) }
+  .dark #actions div { background:rgba(255,255,255,.1) }
+  #actions div:first-child { color:#168c89 }
+  .dark #actions div:first-child { color:#3bd7c0 }
+  p { margin:0 }
+</style>
+</head><body>
+<main>
+  <h2>1. Two Sum</h2>
+  <div id="actions">
+    <div>Easy</div>
+    <div><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" fill="none"><path d="M2 2h6l6 6-6 6-6-6Z"/><circle cx="5.5" cy="5.5" r="1"/></svg>Topics</div>
+    <div><svg width="14" height="14" viewBox="0 0 16 16" stroke="#ce9133" fill="none"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5 7V5a3 3 0 1 1 6 0v2"/></svg>Companies</div>
+    <div id="hint"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" fill="none"><path d="M6 12C6 9 3 9 3 6a5 5 0 1 1 10 0c0 3-3 3-3 6ZM6 14h4"/></svg>Hint</div>
+  </div>
+  <div><div><div data-track-load="description_content">
     <p id="intro">Original description</p>
     <ul><li>A rule</li></ul>
     <p id="example"><strong>Example 1:</strong></p>
     <pre>Example input</pre>
     <p>Constraints:</p>
-  </div>
+  </div></div></div>
 </main></body></html>"""
 BASE = "https://leetcode.com/problems/"
 errors = []
@@ -35,6 +57,7 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
     if os.getenv("FIXTURE_RUNTIME"):
         data = {str(path.relative_to(ROOT)): json.loads(path.read_text())
                 for path in (ROOT / "problems").glob("*.json")}
+        data["player.css"] = (ROOT / "player.css").read_text()
         shim = """
         const files = """ + json.dumps(data) + """;
         let listener;
@@ -44,7 +67,7 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
           getURL(path){return path},
           sendMessage(message){return new Promise(resolve => listener(message,{},resolve))}
         };
-        const fetch = async path => ({ok:!!files[path], json:async()=>files[path]});
+        const fetch = async path => ({ok:!!files[path], json:async()=>files[path],text:async()=>files[path]});
         """ + (ROOT / "background.js").read_text()
         scripts = (ROOT / "player.js").read_text() + (ROOT / "content.js").read_text()
         style = (ROOT / "styles.css").read_text()
@@ -53,7 +76,7 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
             + ";document.head.append(css);" + shim + scripts + "});")
     page = context.new_page()
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.set_viewport_size({"width": 360, "height": 800})
+    page.set_viewport_size({"width": 300, "height": 800})
     page.emulate_media(reduced_motion="reduce")
     toggle = page.locator("#leetsimple-toggle")
     host = page.locator("#leetsimple-view")
@@ -70,6 +93,7 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
         navigate(path.stem)
         expect(toggle).to_have_text("Simplify")
         expect(toggle).to_have_count(1)
+        expect(page.locator("#hint + #leetsimple-toggle svg")).to_have_count(1)
         toggle.click()
         expect(intro).to_be_hidden()
         expect(page.locator("#example")).to_be_visible()
@@ -82,6 +106,10 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
             expect(host.locator(".fact")).to_have_text(step["fact"])
             assert host.evaluate("""el => [...el.shadowRoot.querySelectorAll('section,.tile,.board')]
                 .every(n => n.scrollWidth <= n.clientWidth + 1)"""), (path, i)
+            assert page.evaluate("""() => document.documentElement.scrollWidth <= innerWidth &&
+                [...document.querySelector('#leetsimple-view').shadowRoot.querySelectorAll('button'),
+                document.querySelector('#leetsimple-toggle')].every(n =>
+                getComputedStyle(n).whiteSpace === 'nowrap' && n.scrollWidth <= n.clientWidth + 1)"""), (path, i)
             n += 1
         expect(host.get_by_title("Replay")).to_be_visible()
         host.get_by_title("Previous step").click()
@@ -89,8 +117,45 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
         expect(intro).to_be_visible()
         expect(host).to_be_hidden()
     print("Checked", n, "steps")
+    toggle.click()
+    host.get_by_title("Next step").click()
+    assert host.evaluate("el => el.shadowRoot.getAnimations().length === 0")
     page.emulate_media(reduced_motion="no-preference")
     page.set_viewport_size({"width": 580, "height": 800})
+    page.goto(BASE+"two-sum/description/")
+    expect(toggle).to_be_visible()
+    page.keyboard.press("Tab")
+    expect(toggle).to_be_focused()
+    assert toggle.evaluate("el=>getComputedStyle(el).outlineStyle !== 'none'")
+    if os.getenv("SCREENSHOTS"):
+        page.screenshot(path="/tmp/toggle.png")
+    page.keyboard.press("Enter")
+    expect(toggle).to_have_text("Show Original")
+    expect(toggle).to_be_focused()
+    page.set_viewport_size({"width": 240, "height": 640})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 580, "height": 800})
+    # A moving header may be hydrated, replaced, or lack Hint altogether.
+    page.evaluate("document.querySelector('#hint').remove()")
+    expect(page.locator("#actions > #leetsimple-toggle")).to_have_count(1)
+    page.evaluate("""() => {
+      const hint = document.createElement("div");
+      hint.id = "hint";
+      hint.innerHTML = "<span>Hint</span>";
+      document.querySelector('#actions').append(hint);
+    }""")
+    expect(page.locator("#hint + #leetsimple-toggle")).to_have_count(1)
+    expect(host).to_be_visible()
+    page.evaluate("document.querySelector('#actions').remove()")
+    expect(page.locator("#leetsimple-toggle[data-fallback]")).to_be_visible()
+    page.evaluate("""() => {
+        const row = document.createElement('div');
+        row.id = "actions";
+        document.querySelector('h2').after(row);
+        row.innerHTML = '<div>Topics</div><div id="hint">Hint</div>';
+    }""")
+    expect(page.locator("#hint + #leetsimple-toggle")).to_be_visible()
+    expect(host).to_be_visible()
     page.goto(BASE+"two-sum/description/")
     toggle.click()
     host.locator("select").select_option("2")
@@ -102,6 +167,13 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
     if os.getenv("SCREENSHOTS"):
         page.wait_for_timeout(600)
         page.screenshot(path="/tmp/lesson.png")
+        host.locator("input").press("ArrowLeft")
+        host.locator("select").select_option("1")
+        page.locator("h2").click()
+        page.wait_for_timeout(500)
+        rect = host.bounding_box()
+        page.screenshot(path="/tmp/preview.png",clip={"x":0,"y":0,"width":580,"height":int(rect["y"]+rect["height"]+20)})
+        host.locator("input").press("End")
     host.get_by_title("Replay").click()
     expect(host.locator("h3")).to_have_text("Pick two different slots")
     toggle.click()
@@ -111,7 +183,39 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
     expect(intro).to_be_visible()
     toggle.click()
     host.get_by_title("Next step").click()
-    host.get_by_title("Next step").click()
+    # Measure a real tile move, not idle frames between two autoplay steps.
+    motion = host.evaluate("""async el => {
+        const root = el.shadowRoot;
+        const frame = () => new Promise(requestAnimationFrame);
+        await frame();
+        root.querySelector('[title="Next step"]').click();
+        const moves = root.getAnimations().filter(a => a.effect.target.matches('.tile')).length;
+        const frames = [];
+        do { frames.push(await frame()); } while (root.getAnimations().length && frames.length < 90);
+        return {moves, frames};
+    }""")
+    frames = motion["frames"]
+    if motion["moves"] and len(frames) >= 3:
+        gaps = [end-start for start, end in zip(frames, frames[1:])]
+        print(f'Rotation measured {1000*len(gaps)/sum(gaps):.1f} FPS, longest frame {max(gaps):.1f} ms')
+    else:
+        print("Motion skipped by the frame budget guard")
+    if os.getenv("FIXTURE_RUNTIME"):
+        # Simulate a slow device. The frame guard must cancel the whole transition.
+        stopped = host.evaluate("""async el => {
+            const root = el.shadowRoot;
+            const original = window.requestAnimationFrame;
+            let stamp = 0;
+            window.requestAnimationFrame = cb => original(() => cb(stamp += 60));
+            try {
+                root.querySelector('[title="Previous step"]').click();
+                await new Promise(resolve => original(() => original(() => original(resolve))));
+                const done = !root.getAnimations().length;
+                root.querySelector('[title="Next step"]').click();
+                return done && !root.getAnimations().length;
+            } finally { window.requestAnimationFrame = original; }
+        }""")
+        assert stopped
     page.evaluate("document.documentElement.className='dark'")
     expect(host).to_have_class("night")
     if os.getenv("SCREENSHOTS"):
@@ -146,6 +250,7 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
     if os.getenv("FIXTURE_RUNTIME"):
         popup.set_content((ROOT / "lessons.html").read_text().replace(
             '<script defer src="lessons.js"></script>', ''))
+        popup.add_style_tag(path=ROOT / "lessons.css")
         popup.evaluate("""data => {
           window.chrome ??= {};
           const entries = Object.keys(data).map(path => ({isFile:true, name:path.split('/')[1]}));
@@ -162,6 +267,10 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
         worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
         popup.goto(worker.url.rsplit("/", 1)[0] + "/lessons.html")
     expect(popup.locator("a")).to_have_count(len(list((ROOT / "problems").glob("*.json"))))
+    popup.set_viewport_size({"width": 300, "height": 480})
+    assert popup.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if os.getenv("SCREENSHOTS"):
+        popup.screenshot(path="/tmp/popup.png")
     popup.locator("input").fill("two sum")
     expect(popup.locator("a")).to_have_count(1)
     expect(popup.locator("a")).to_have_attribute("href", BASE + "two-sum/description/")

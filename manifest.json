@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "LeetSimple",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Switch from a LeetCode problem statement to an illustrated, step-by-step explanation.",
   "action": { "default_popup": "lessons.html", "default_title": "Browse LeetSimple lessons" },
   "background": { "service_worker": "background.js" },

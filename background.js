@@ -1,10 +1,24 @@
+// Keep the shadow stylesheet private to the extension, like the lesson files.
+let stylesheet;
+async function readLesson(slug) {
+  const response = await fetch(chrome.runtime.getURL(`problems/${slug}.json`));
+  if (!response.ok) return null;
+  const lesson = await response.json();
+  if (!lesson?.steps?.length) return null;
+  stylesheet ??= fetch(chrome.runtime.getURL("player.css")).then(response => {
+    if (!response.ok) throw new Error("Missing player.css");
+    return response.text();
+  });
+  return { ...lesson, stylesheet: await stylesheet };
+}
+
 chrome.runtime.onMessage.addListener((message, sender, respond) => {
   if (message?.action !== "getProblem" || typeof message.slug !== "string" ||
       !/^[a-z0-9-]+$/.test(message.slug)) return;
 
-  fetch(chrome.runtime.getURL(`problems/${message.slug}.json`))
-    .then(response => response.ok ? response.json() : null)
-    .then(lesson => respond(lesson?.steps?.length ? lesson : null))
-    .catch(() => respond(null));
-  return true; // Keep the message channel open while reading the bundled file.
+  readLesson(message.slug).then(respond).catch(() => {
+    stylesheet = undefined;
+    respond(null);
+  });
+  return true;
 });
