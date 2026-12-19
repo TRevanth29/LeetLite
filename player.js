@@ -8,80 +8,65 @@ function createLessonPlayer(host, lesson) {
     parent.append(el);
     return el;
   }
-  add(root, "style", "", `
-    :host { display:block; margin-bottom:20px; color-scheme:light;
-      --ink:#172e35; --muted:#53666c; --line:#d7e3e3; --surface:#fff; --wash:#f3f8f7;
-      --accent:#086b59; --active:#ccf6e9; --warn:#a43e23; --warning:#ffebe1; }
-    :host([hidden]) { display:none }
-    :host(.night) { color-scheme:dark;
-      --ink:#eef7f6; --muted:#afc1c1; --line:#3c4b4d; --surface:#22292b; --wash:#192123;
-      --accent:#7de6cb; --active:#144c41; --warn:#ffb697; --warning:#542e23; }
-    * { box-sizing:border-box }
-    section { background:var(--surface); color:var(--ink); border:1px solid var(--line);
-      border-radius:15px; padding:16px; font:15px/1.5 system-ui,sans-serif; container-type:inline-size }
-    header,footer,.row { display:flex; align-items:center; gap:6px }
-    header { color:var(--accent); font-size:11px; font-weight:700; letter-spacing:1.2px;
-      text-transform:uppercase; justify-content:space-between }
-    h3 { margin:12px 0; font-size:19px; line-height:1.3; letter-spacing:-.4px }
-    .board { padding:16px 6px; background:var(--wash); border-radius:11px; text-align:center }
-    .grid { display:grid; justify-content:center; margin:10px auto; gap:4px; width:100%; max-width:410px }
-    .tile { display:grid; background:var(--surface); place-items:center; border:1px solid var(--line);
-      border-radius:7px; min-height:38px; padding:4px 0; font:600 clamp(12px,4.5cqw,18px) monospace;
-      transition:background .35s, color .35s, border-color .35s }
-    .on { background:var(--active); border:2px solid var(--accent); color:var(--accent) }
-    .bad { background:var(--warning); border:2px dashed var(--warn); color:var(--warn) }
-    .dim { opacity:.32 }
-    .index,.label { color:var(--muted); font-size:12px }
-    .index.on { font-weight:700; border:0; border-radius:4px; color:var(--accent) }
-    .fact { font:600 15px/1.5 ui-monospace,monospace; color:var(--accent); overflow-wrap:anywhere }
-    .fact.error { color:var(--warn) }
-    p { margin:14px 0 10px; min-height:4.5em }
-    input { width:100%; margin:0 0 14px; height:14px; accent-color:var(--accent); cursor:pointer }
-    footer { flex-wrap:wrap }
-    button,select { color:inherit; background:var(--wash); border:1px solid var(--line);
-      padding:0 10px; height:34px; border-radius:8px; cursor:pointer; font:600 13px system-ui }
-    button:hover,select:hover { border-color:var(--accent) }
-    button:disabled { opacity:.4; cursor:default }
-    .play,button[aria-pressed=true] { background:var(--accent); color:var(--surface); border-color:transparent }
-    .space { flex:1 }
-    @container (max-width:345px) { button,select { padding:0 6px } .tile { font-size:12px } }
-    @media (prefers-reduced-motion:reduce) { .tile { transition:none } }
-  `);
+  add(root, "style", "", lesson.stylesheet);
   const panel = add(root, "section");
   panel.setAttribute("aria-label", lesson.title + " walkthrough");
   const header = add(panel, "header");
-  add(header, "span", "", "LeetSimple  /  " + lesson.topic);
-  const counter = add(header, "span");
-  const heading = add(panel, "h3");
+  const heading = add(header, "h3");
+  const counter = add(header, "span", "counter");
+  const caption = add(panel, "p");
+  caption.setAttribute("aria-live", "polite");
   const board = add(panel, "div", "board");
   const label = add(board, "div", "label");
   const grid = add(board, "div", "grid");
-  const fact = add(board, "div", "fact");
-  const caption = add(panel, "p");
-  caption.setAttribute("aria-live", "polite");
-  const progress = add(panel, "input");
+  const reason = add(board, "div", "reason");
+  const fact = add(add(board, "div", "result"), "code", "fact");
+  const timeline = add(panel, "div", "timeline");
+  const progress = add(timeline, "input");
   const last = lesson.steps.length - 1;
   Object.assign(progress, { type:"range", min:0, max:last, step:1 });
   progress.setAttribute("aria-label", "Lesson step");
   const controls = add(panel, "footer");
-  function control(name, text, handler) {
-    const el = add(controls, "button", "", text);
+  const transport = add(controls, "div", "transport");
+  const settings = add(controls, "div", "settings");
+  const icons = {
+    previous: "M15 6l-6 6 6 6",
+    next: "M9 6l6 6-6 6",
+    Play: "M7 4l12 8-12 8Z",
+    Pause: "M7 5v14M17 5v14",
+    Replay: "M3 5v6h6M3 11a9 9 0 1 1 2 7",
+    voice: "M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q6 6 0 12"
+  };
+  function control(parent, name, icon, text, handler) {
+    const el = add(parent, "button");
     el.type = "button";
     el.title = name;
     el.setAttribute("aria-label", name);
-    el.onclick = handler;
+    el.onclick = () => { if (el.getAttribute("aria-disabled") !== "true") handler(); };
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    path.setAttribute("d", icons[icon]);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor");
+    path.setAttribute("stroke-width", "2");
+    path.setAttribute("stroke-linejoin", "round");
+    path.setAttribute("stroke-linecap", "round");
+    svg.append(path);
+    el.append(svg);
+    if (text) add(el, "span", "", text);
     return el;
   }
-  const prev = control("Previous step", "←", () => seek(index - 1));
-  const play = control("Play", "Play", () => {
+  const prev = control(transport, "Previous step", "previous", "", () => seek(index - 1));
+  const play = control(transport, "Play", "Play", "Play", () => {
     if (playing) return pause();
     playing = true;
     show(index === last ? 0 : index);
   });
   play.className = "play";
-  const next = control("Next step", "→", () => seek(index + 1));
-  add(controls, "span", "space");
-  const speed = add(controls, "select");
+  const next = control(transport, "Next step", "next", "", () => seek(index + 1));
+  const speed = add(settings, "select");
   speed.setAttribute("aria-label", "Playback speed");
   for (const rate of [0.75, 1, 1.25, 1.5, 2]) add(speed, "option", "", rate + "×").value = rate;
   speed.value = "1";
@@ -95,7 +80,7 @@ function createLessonPlayer(host, lesson) {
   let voice;
   let narration = false;
   const speech = window.speechSynthesis;
-  const audio = control("Read captions aloud", "Voice", () => {
+  const audio = control(settings, "Read captions aloud", "voice", "Voice", () => {
     narration = !narration;
     audio.setAttribute("aria-pressed", String(narration));
     show(index);
@@ -109,11 +94,35 @@ function createLessonPlayer(host, lesson) {
   voices();
   speech?.addEventListener("voiceschanged", voices);
 
-  // Match repeated values by occurrence so a reordering moves the existing tiles.
+  // Measure before and after in batches. Animate only transforms and one group fade.
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame;
+  let motion = true;
   let tiles = new Map();
+  function cancelMotion() {
+    cancelAnimationFrame(frame);
+    board.getAnimations({ subtree: true }).forEach(animation => animation.cancel());
+  }
+  function monitorFrames(start) {
+    if (document.hidden || reduced.matches) return cancelMotion();
+    if (!board.getAnimations({ subtree: true }).length) return;
+    frame = requestAnimationFrame(now => {
+      if (now - start > 1000 / 24) {
+        // On slower devices show the completed scene instead of a stuttering move.
+        motion = false;
+        cancelMotion();
+      } else {
+        monitorFrames(now);
+      }
+    });
+  }
   function draw(step) {
+    const animate = motion && !reduced.matches && !document.hidden && !host.hidden;
     const before = new Map();
-    for (const [key, tile] of tiles) before.set(key, tile.getBoundingClientRect());
+    if (animate) {
+      for (const [key, tile] of tiles) before.set(key, tile.getBoundingClientRect());
+    }
+    cancelMotion();
     const nextTiles = new Map();
     const counts = new Map();
     const cols = step.columns || step.values.length;
@@ -123,7 +132,7 @@ function createLessonPlayer(host, lesson) {
       const count = counts.get(value) || 0;
       counts.set(value, count + 1);
       const key = JSON.stringify([value, count]);
-      const tile = tiles.get(key) || document.createElement("div");
+      const tile = tiles.get(key) || document.createElement("code");
       tile.textContent = value;
       tile.className = "tile" + (step.reject?.includes(i) ? " bad" :
         step.focus?.includes(i) ? " on" : step.dim?.includes(i) ? " dim" : "");
@@ -132,20 +141,23 @@ function createLessonPlayer(host, lesson) {
     });
     if (step.indices) step.values.forEach((_, i) =>
       add(grid, "span", step.focus?.includes(i) ? "index on" : "index", i));
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      for (const [key, tile] of nextTiles) {
-        const start = before.get(key);
-        const end = tile.getBoundingClientRect();
-        tile.getAnimations().forEach(animation => animation.cancel());
-        const from = start ? {transform:`translate(${start.x-end.x}px,${start.y-end.y}px)`} :
-          {opacity:0, transform:"translateY(8px)"};
-        tile.animate([from, {transform:"translate(0,0)"}],
-          {duration:480 / Number(speed.value), easing:"cubic-bezier(.2,.7,.2,1)"});
-      }
-    }
     tiles = nextTiles;
+    if (!animate) return;
+    const moves = [];
+    for (const [key, tile] of tiles) {
+      const start = before.get(key);
+      if (!start) continue;
+      const end = tile.getBoundingClientRect();
+      const dx = start.x - end.x, dy = start.y - end.y;
+      if (dx || dy) moves.push({ tile, dx, dy });
+    }
+    const timing = {duration: 360 / Number(speed.value), easing: "cubic-bezier(.2,.72,.25,1)"};
+    for (const { tile, dx, dy } of moves) {
+      tile.animate([{transform: `translate(${dx}px,${dy}px)`}, {transform: "none"}], timing);
+    }
+    board.animate([{opacity: .74}, {opacity: 1}], timing);
+    frame = requestAnimationFrame(monitorFrames);
   }
-
   function stopClock() {
     clearTimeout(timer);
     if (utterance) {
@@ -156,15 +168,20 @@ function createLessonPlayer(host, lesson) {
   }
   function updateControls() {
     const action = playing ? "Pause" : index === last ? "Replay" : "Play";
-    play.textContent = play.title = action;
+    play.title = action;
+    play.querySelector("span").textContent = action;
+    play.querySelector("path").setAttribute("d", icons[action]);
     play.setAttribute("aria-label", action);
-    prev.disabled = index === 0;
-    next.disabled = index === last;
+    prev.setAttribute("aria-disabled", String(index === 0));
+    next.setAttribute("aria-disabled", String(index === last));
     progress.value = index;
-    counter.textContent = `${index + 1} / ${last + 1}`;
+    timeline.style.setProperty("--position", (100 * index / last) + "%");
+    counter.textContent = `Step ${index + 1} of ${last + 1}`;
+    progress.setAttribute("aria-valuetext", counter.textContent);
   }
   function pause() {
     playing = false;
+    cancelMotion();
     stopClock();
     updateControls();
   }
@@ -174,14 +191,16 @@ function createLessonPlayer(host, lesson) {
   }
   function show(i) {
     stopClock();
+    const changed = !tiles.size || i !== index;
     index = i;
     const step = lesson.steps[i];
     heading.textContent = step.heading;
     label.textContent = step.label;
     fact.textContent = step.fact;
-    fact.className = step.reject?.length ? "fact error" : "fact";
+    reason.hidden = !step.reject?.length;
+    reason.textContent = reason.hidden ? "" : "Check the dashed " + (step.reject.length === 1 ? "slot" : "slots");
     caption.textContent = step.caption;
-    draw(step);
+    if (changed) draw(step);
     updateControls();
     const advance = () => {
       if (!host.isConnected || i === last) pause();

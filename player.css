@@ -1,0 +1,171 @@
+:host {
+  color-scheme: light;
+  display: block;
+  margin-block-end: 20px;
+  --ink: #262626;
+  --muted: #606060;
+  --wash: #f7f7f8;
+  --tile: #fff;
+  --line: rgb(0 0 0 / 12%);
+  --fill: rgb(0 0 0 / 6%);
+  --hover: rgb(0 0 0 / 10%);
+  --accent: hsl(36 100% 28%);
+  --tint: hsl(36 100% 50% / 16%);
+  --track: #d6d6d6;
+}
+:host([hidden]) { display: none; }
+:host(.night) {
+  color-scheme: dark;
+  --ink: #eff1f6;
+  --muted: #b3b3b3;
+  --wash: #333;
+  --tile: #262626;
+  --line: rgb(255 255 255 / 16%);
+  --fill: rgb(255 255 255 / 10%);
+  --hover: rgb(255 255 255 / 16%);
+  --accent: hsl(36 100% 65%);
+  --track: #595959;
+}
+* { box-sizing: border-box; min-inline-size: 0; }
+section {
+  color: var(--ink);
+  font: 400 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  hanging-punctuation: first;
+}
+header, footer, .transport, .settings, button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+header, footer { justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+h3 { font-size: 16px; font-weight: 600; margin: 0; line-height: 1.4; }
+.counter, .label, .index, .reason {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.counter { white-space: nowrap; font-variant-numeric: tabular-nums; }
+p { margin: 8px 0 14px; text-wrap: pretty; }
+.board {
+  padding: 14px 8px 16px;
+  background: var(--wash);
+  border-radius: 8px;
+  text-align: center;
+  isolation: isolate;
+}
+.grid {
+  display: grid;
+  gap: clamp(3px, 1.4cqi, 8px);
+  justify-content: center;
+  margin: 12px auto 16px;
+  max-width: 520px;
+}
+code, .index {
+  font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-feature-settings: "zero" 1, "tnum" 1;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: clamp(32px, 9cqi, 44px);
+  font-size: clamp(13px, 4.2cqi, 17px);
+  line-height: 1.3;
+  font-weight: 600;
+  padding-block: 4px;
+}
+.on, .bad {
+  background: var(--tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tile.on { box-shadow: 0 2px 5px hsl(36 85% 35% / 12%); }
+.bad { border-style: dashed; }
+.dim { color: var(--muted); background: transparent; }
+.index.on { justify-self: center; padding-inline: 6px; border-radius: 4px; font-weight: 700; }
+.reason { font-weight: 600; margin-bottom: 6px; }
+.reason[hidden] { display: none; }
+.fact {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.9;
+  padding: 3px 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-radius: 4px;
+  background: var(--tint);
+  color: var(--accent);
+}
+.result { padding: 0 6px; }
+button, select {
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--fill);
+  border: 0;
+  border-radius: 6px;
+  padding: 0 8px;
+  height: 30px;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+}
+button svg { width: 16px; height: 16px; flex: none; }
+button:hover:enabled:not([aria-disabled=true]), select:hover { background: var(--hover); }
+button:disabled, button[aria-disabled=true] { color: var(--muted); cursor: default; background: transparent; }
+button[aria-pressed=true] { background: var(--tint); color: var(--accent); }
+button.play { min-width: 82px; font-weight: 600; }
+select { padding-inline: 5px; }
+input {
+  width: 100%;
+  height: 22px;
+  margin: 4px 0;
+  display: block;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+}
+input::-webkit-slider-runnable-track {
+  border-radius: 2px;
+  height: 3px;
+  background: var(--track);
+  overflow: visible;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-top: -4px;
+  background: var(--accent);
+}
+.timeline { position: relative; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1.5px);
+  left: 0;
+  height: 3px;
+  width: var(--position);
+  background: var(--accent);
+  pointer-events: none;
+  border-radius: 2px;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@container (max-width: 320px) {
+  button { padding: 0 6px; }
+  .settings button span { display: none; }
+  .tile { font-size: 13px; }
+}
+@media (forced-colors: active) {
+  .tile.on, .bad { outline: 2px solid Highlight; }
+  button, select { border: 1px solid ButtonText; }
+  input { appearance: auto; }
+}

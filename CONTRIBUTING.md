@@ -28,3 +28,9 @@ Each step is a complete picture. The player moves tiles of equal value from thei
 - Run `node tests/validate.mjs`, then reload the unpacked extension and refresh the problem page. Try stepping backwards, replaying and switching to the original. Submit the JSON file in a pull request.
 
 A new layout such as a tree or graph will need a shared renderer and validation support before contributors can use it in JSON.
+
+## Interface checks
+
+- Match the live problem header. Keep the star and label together, preserve keyboard focus rings, and wrap whole controls when space runs out. Check light and dark themes and a 300 px viewport.
+- Use the site's neutral surfaces and shades of one accent hue. Keep small labels readable, put code and numbers in a monospace face with slashed zeros where supported, and explain invalid choices in words. Extend highlights past glyphs.
+- Animate movement with transforms, fade overlapping elements together, and respect reduced motion. Test the 24 FPS fallback. On the toolbar page, keep metadata and the preview current without changing LeetCode’s document head.

@@ -2,15 +2,17 @@
 
 LeetSimple puts a short, animated walkthrough in the LeetCode description area. Each lesson explains what an example means, which choices are valid and what the problem expects you to return or change. The algorithm is yours to work out.
 
+![Two Sum preview with Simplify beside Hint in light mode and the inline walkthrough in dark mode](preview.png)
+
 ## Run locally
 
 1. Download and unzip the extension or check out this branch.
 2. Open `chrome://extensions`, enable Developer mode and choose **Load unpacked**.
 3. Select the directory containing `manifest.json`. Refresh any open LeetCode tabs.
-4. Click the extension icon to find a problem, or open [Rotate Image](https://leetcode.com/problems/rotate-image/description/). Choose **Simplify** above the description.
+4. Click the extension icon to find a problem, or open [Rotate Image](https://leetcode.com/problems/rotate-image/description/). Choose **Simplify** beside **Hint**. On problems without a hint, look at the end of the same row. If the header is unavailable, a small fallback button appears above the statement.
 5. Press **Play** or step through at your own pace. Drag the timeline to revisit a step. **Show Original** pauses playback and restores the page.
 
-Use **Voice** to read the English captions aloud. This control is disabled if the browser offers no local English voice. Speed changes and pause/resume restart the current caption. The player respects reduced motion. If the original example boundary is unclear, use **Show Original** to see the full text and constraints.
+Use **Voice** to read the English captions aloud. This control is disabled if the browser offers no local English voice. Speed changes and pause/resume restart the current caption. The player respects reduced motion. If the browser takes longer than 41.7 ms between sampled frames, the current lesson switches to instant transitions. If the original example boundary is unclear, use **Show Original** to see the full text and constraints.
 
 ## Coverage
 
@@ -51,8 +53,8 @@ The first collection follows the Arrays section of [Striver’s A2Z DSA Sheet](h
 ## How it works
 
 - `content.js` watches for client-side navigation and description replacement. It requests a lesson by URL slug, ignores stale responses and restores hidden elements on teardown.
-- `background.js` reads only packaged lesson JSON. No API keys, analytics, accounts or remote lesson service are required.
-- `player.js` renders a shadow DOM board, moves matching values between snapshots and schedules captions. Each scene can be displayed independently.
+- `background.js` reads only packaged lesson JSON and the private player stylesheet. No API keys, analytics, accounts or remote lesson service are required.
+- `player.js` renders a shadow DOM board, moves matching values between snapshots and schedules captions. Each scene can be displayed independently. The page button, player and toolbar popup use separate styles in `styles.css`, `player.css` and `lessons.css`.
 - `lessons.js` discovers packaged JSON files when the toolbar popup opens.
 - The extension runs on leetcode.com so that navigating from the problem list works. Its controls appear only when the problem slug and description element match a packaged lesson.
 
