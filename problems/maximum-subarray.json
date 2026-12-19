@@ -1,0 +1,77 @@
+{
+  "title": "Maximum Subarray",
+  "topic": "Arrays",
+  "order": 10,
+  "steps": [
+    {
+      "heading": "Choose one continuous stretch",
+      "caption": "Draw one box around at least one number. You want the largest possible sum inside the box.",
+      "label": "Input",
+      "values": [
+        -4,
+        5,
+        -2,
+        6,
+        -8
+      ],
+      "fact": "One box • no gaps"
+    },
+    {
+      "heading": "Why not just take the positives?",
+      "caption": "Five and six total eleven. To reach six from five, your box must include the negative two between them.",
+      "label": "Input",
+      "values": [
+        -4,
+        5,
+        -2,
+        6,
+        -8
+      ],
+      "fact": "11 skips a slot • invalid",
+      "reject": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "A negative can belong inside",
+      "caption": "Keeping the negative two connects the two positives. Their combined sum beats taking either positive alone.",
+      "label": "Input",
+      "values": [
+        -4,
+        5,
+        -2,
+        6,
+        -8
+      ],
+      "fact": "5 − 2 + 6 = 9",
+      "focus": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "Return the best sum",
+      "caption": "Extending this stretch in either direction lowers the sum. Nine is the largest sum of any continuous stretch here.",
+      "label": "Input",
+      "values": [
+        -4,
+        5,
+        -2,
+        6,
+        -8
+      ],
+      "fact": "Return 9",
+      "focus": [
+        1,
+        2,
+        3
+      ],
+      "dim": [
+        0,
+        4
+      ]
+    }
+  ]
+}

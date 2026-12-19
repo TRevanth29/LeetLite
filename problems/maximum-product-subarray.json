@@ -1,0 +1,75 @@
+{
+  "title": "Maximum Product Subarray",
+  "topic": "Arrays",
+  "order": 27,
+  "steps": [
+    {
+      "heading": "Choose a continuous stretch",
+      "caption": "Multiply the numbers inside one nonempty stretch. Which stretch gives the biggest product?",
+      "label": "Input",
+      "values": [
+        -2,
+        4,
+        -3,
+        0,
+        5
+      ],
+      "fact": "Contiguous slots only"
+    },
+    {
+      "heading": "One number can stand alone",
+      "caption": "Five is a legal stretch all by itself. But a bigger product could include negative numbers.",
+      "label": "Input",
+      "values": [
+        -2,
+        4,
+        -3,
+        0,
+        5
+      ],
+      "fact": "Product = 5",
+      "focus": [
+        4
+      ]
+    },
+    {
+      "heading": "Two negatives change the sign",
+      "caption": "Negative two times four gives negative eight. Multiplying by negative three makes the result positive.",
+      "label": "Input",
+      "values": [
+        -2,
+        4,
+        -3,
+        0,
+        5
+      ],
+      "fact": "−2 × 4 × −3 = 24",
+      "focus": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Why stop before five?",
+      "caption": "Reaching five from the first stretch requires including zero, which wipes out the product. Twenty-four is the maximum here.",
+      "label": "Input",
+      "values": [
+        -2,
+        4,
+        -3,
+        0,
+        5
+      ],
+      "fact": "Return 24",
+      "focus": [
+        0,
+        1,
+        2
+      ],
+      "reject": [
+        3
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "title": "Missing Number",
+  "topic": "Arrays",
+  "order": 4,
+  "steps": [
+    {
+      "heading": "Count the tickets",
+      "caption": "Four tickets arrived. Their labels were drawn without repeats from zero through four, including both ends.",
+      "label": "Input",
+      "values": [
+        4,
+        0,
+        3,
+        1
+      ],
+      "fact": "4 tickets • 5 possible labels"
+    },
+    {
+      "heading": "Include zero",
+      "caption": "Zero is a valid label. Line up every possible label so we can compare them with the tickets.",
+      "label": "All possibilities",
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fact": "Expected labels",
+      "focus": [
+        0
+      ]
+    },
+    {
+      "heading": "Find the gap",
+      "caption": "Zero, one, three and four arrived. Which label has no matching ticket?",
+      "label": "Tickets by label",
+      "values": [
+        0,
+        1,
+        "?",
+        3,
+        4
+      ],
+      "fact": "One empty spot",
+      "focus": [
+        2
+      ]
+    },
+    {
+      "heading": "Return the missing label",
+      "caption": "Two is the only label absent from the input. Return that number.",
+      "label": "Missing ticket restored",
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fact": "Return 2",
+      "focus": [
+        2
+      ]
+    }
+  ]
+}

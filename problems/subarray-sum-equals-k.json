@@ -1,0 +1,70 @@
+{
+  "title": "Subarray Sum Equals K",
+  "topic": "Arrays",
+  "order": 18,
+  "steps": [
+    {
+      "heading": "Count continuous stretches",
+      "caption": "Draw a box around neighbouring numbers. How many different boxes have a total of three?",
+      "label": "Input",
+      "values": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "fact": "Target = 3",
+      "indices": true
+    },
+    {
+      "heading": "One box starts at zero",
+      "caption": "Two and one sit next to each other and add up to three.",
+      "label": "Input",
+      "values": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "fact": "2 + 1 = 3 • count 1",
+      "indices": true,
+      "focus": [
+        0,
+        1
+      ]
+    },
+    {
+      "heading": "Overlaps are allowed",
+      "caption": "One can also be part of the next box. The start and end positions are different, so this counts separately.",
+      "label": "Input",
+      "values": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "fact": "1 + 2 = 3 • count 2",
+      "indices": true,
+      "focus": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "A single number counts",
+      "caption": "The final three forms a valid box on its own. We found three different stretches in total.",
+      "label": "Input",
+      "values": [
+        2,
+        1,
+        2,
+        3
+      ],
+      "fact": "3 = 3 • return 3",
+      "indices": true,
+      "focus": [
+        3
+      ]
+    }
+  ]
+}

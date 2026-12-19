@@ -1,0 +1,92 @@
+{
+  "title": "Rotate Image",
+  "topic": "Arrays",
+  "order": 16,
+  "steps": [
+    {
+      "heading": "Picture a square photo",
+      "caption": "Each number is a pixel. Turn the photo a quarter turn clockwise, like a clock hand moving from twelve to three.",
+      "label": "Input",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "fact": "90° clockwise",
+      "columns": 3
+    },
+    {
+      "heading": "Track the top edge",
+      "caption": "One, two and three form the top edge. Watch where they land after the turn.",
+      "label": "Input",
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "fact": "Top row → right column",
+      "columns": 3,
+      "focus": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Follow the corner",
+      "caption": "One moves from the top left to the top right. The rest of its row now runs down the right edge.",
+      "label": "After the turn",
+      "values": [
+        7,
+        4,
+        1,
+        8,
+        5,
+        2,
+        9,
+        6,
+        3
+      ],
+      "fact": "1 → 2 → 3 down the right",
+      "columns": 3,
+      "focus": [
+        2,
+        5,
+        8
+      ]
+    },
+    {
+      "heading": "Check the centre",
+      "caption": "Five stays in the middle. Every edge moves one side clockwise. Make the change inside the original matrix.",
+      "label": "Final matrix",
+      "values": [
+        7,
+        4,
+        1,
+        8,
+        5,
+        2,
+        9,
+        6,
+        3
+      ],
+      "fact": "Update the matrix in place",
+      "columns": 3,
+      "focus": [
+        4
+      ]
+    }
+  ]
+}

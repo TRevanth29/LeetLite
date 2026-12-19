@@ -1,0 +1,139 @@
+{
+  "title": "Spiral Matrix",
+  "topic": "Arrays",
+  "order": 17,
+  "steps": [
+    {
+      "heading": "Trace a clockwise spiral",
+      "caption": "Start at the top left. Read the numbers as you trace the outer edge, then continue inward.",
+      "label": "Input",
+      "values": [
+        4,
+        8,
+        2,
+        3,
+        7,
+        1,
+        9,
+        5,
+        6
+      ],
+      "fact": "Start at 4",
+      "columns": 3,
+      "focus": [
+        0
+      ]
+    },
+    {
+      "heading": "Read the top edge",
+      "caption": "Move right until the edge of the grid. Record each number once.",
+      "label": "Input",
+      "values": [
+        4,
+        8,
+        2,
+        3,
+        7,
+        1,
+        9,
+        5,
+        6
+      ],
+      "fact": "4 → 8 → 2",
+      "columns": 3,
+      "focus": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Turn down",
+      "caption": "Continue down the right side. The corner two already belongs to your path, so do not repeat it.",
+      "label": "Input",
+      "values": [
+        4,
+        8,
+        2,
+        3,
+        7,
+        1,
+        9,
+        5,
+        6
+      ],
+      "fact": "… → 1 → 6",
+      "columns": 3,
+      "focus": [
+        5,
+        8
+      ],
+      "dim": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Turn left, then up",
+      "caption": "Read five and nine along the bottom, then three on the left. The outer ring is now complete.",
+      "label": "Input",
+      "values": [
+        4,
+        8,
+        2,
+        3,
+        7,
+        1,
+        9,
+        5,
+        6
+      ],
+      "fact": "… → 5 → 9 → 3",
+      "columns": 3,
+      "focus": [
+        7,
+        6,
+        3
+      ],
+      "dim": [
+        0,
+        1,
+        2,
+        5,
+        8
+      ]
+    },
+    {
+      "heading": "Finish inside",
+      "caption": "Seven is the only unread cell. Append it to the list and return the numbers in visit order.",
+      "label": "Input",
+      "values": [
+        4,
+        8,
+        2,
+        3,
+        7,
+        1,
+        9,
+        5,
+        6
+      ],
+      "fact": "[4, 8, 2, 1, 6, 5, 9, 3, 7]",
+      "columns": 3,
+      "focus": [
+        4
+      ],
+      "dim": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ]
+}

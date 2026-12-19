@@ -1,0 +1,71 @@
+{
+  "title": "Sort Colors",
+  "topic": "Arrays",
+  "order": 8,
+  "steps": [
+    {
+      "heading": "Read the colour codes",
+      "caption": "Zero represents red, one represents white and two represents blue. Group colours in that order.",
+      "label": "Input",
+      "values": [
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "fact": "0 red • 1 white • 2 blue"
+    },
+    {
+      "heading": "Keep every ball",
+      "caption": "There are two reds, one white and two blues. Rearranging them must preserve these counts.",
+      "label": "Input",
+      "values": [
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "fact": "2 red balls",
+      "focus": [
+        1,
+        4
+      ]
+    },
+    {
+      "heading": "Check the order",
+      "caption": "Here the blues are together, but white must come before blue. Grouping alone is insufficient.",
+      "label": "Candidate order",
+      "values": [
+        0,
+        0,
+        2,
+        2,
+        1
+      ],
+      "fact": "Invalid • white comes too late",
+      "reject": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "heading": "Finish in place",
+      "caption": "Leave reds first, white in the middle and blues last. Reorder the original array without using a built-in sort.",
+      "label": "Correct order",
+      "values": [
+        0,
+        0,
+        1,
+        2,
+        2
+      ],
+      "fact": "Final array = [0, 0, 1, 2, 2]",
+      "focus": [
+        2
+      ]
+    }
+  ]
+}

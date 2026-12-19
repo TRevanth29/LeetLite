@@ -1,75 +1,83 @@
-let activeDescription = null;
-let button = null;
-let simplified = null;
-let currentPath = "";
-function initialize() {
-    const description = document.querySelector(
-        '[data-track-load="description_content"]'
-    );
-    if (
-        description === activeDescription &&
-        currentPath === location.pathname &&
-        button?.isConnected &&
-        simplified?.isConnected
-    ) {
-        return;
-    }
-    // Clean up the previous problem
-    activeDescription?.classList.remove("leetsimple-hidden");
-    button?.remove();
-    simplified?.remove();
+(() => {
+  const selector = '[data-track-load="description_content"]';
+  let current = null;
 
-    activeDescription = null;
-    button = null;
-    simplified = null;
-    currentPath = location.pathname;
-
-    if (!description) return;
-
-    activeDescription = description;
-
-    button = document.createElement("button");
+  function mount(description, lesson) {
+    const button = document.createElement("button");
+    button.type = "button";
     button.id = "leetsimple-toggle";
-    button.innerText = "Simplify";
+    button.textContent = "Simplify";
+    button.setAttribute("aria-expanded", "false");
+    const host = document.createElement("div");
+    host.id = "leetsimple-view";
+    host.hidden = true;
+    description.before(button, host);
 
-    simplified = document.createElement("div");
-    simplified.innerText = "This is a simplified problem!";
-    simplified.classList.add("leetsimple-hidden");
-
-    description.before(button);
-    description.after(simplified);
-
-    let isSimplified = false;
+    let player;
+    let hidden = [];
+    function restore() {
+      player?.pause();
+      hidden.forEach(node => node.classList.remove("leetsimple-hidden"));
+      hidden = [];
+      host.hidden = true;
+      button.textContent = "Simplify";
+      button.setAttribute("aria-expanded", "false");
+    }
 
     button.addEventListener("click", () => {
-        isSimplified = !isSimplified;
-
-        description.classList.toggle(
-            "leetsimple-hidden", isSimplified
-        );
-
-        simplified.classList.toggle(
-            "leetsimple-hidden", !isSimplified
-        );
-
-        button.innerText = isSimplified
-            ? "Show Original"
-            : "Simplify";
+      if (!host.hidden) return restore();
+      player ??= createLessonPlayer(host, lesson);
+      // Keep native examples and constraints in place when the boundary is clear.
+      const children = Array.from(description.children);
+      const boundary = children.findIndex(child =>
+        /^(?:Example\s*\d*|Constraints)\s*:/i.test(child.textContent.trim()));
+      const hasLooseText = Array.from(description.childNodes).some(node =>
+        node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      hidden = boundary > 0 && !hasLooseText ? children.slice(0, boundary) : [description];
+      hidden.forEach(node => node.classList.add("leetsimple-hidden"));
+      host.hidden = false;
+      button.textContent = "Show Original";
+      button.setAttribute("aria-expanded", "true");
     });
-}
 
-initialize();
+    return {
+      button, host,
+      dispose() {
+        restore();
+        player?.destroy();
+        button.remove();
+        host.remove();
+      }
+    };
+  }
 
-const observer = new MutationObserver(initialize);
+  async function sync() {
+    const slug = location.pathname.match(/^\/problems\/([a-z0-9-]+)(?:\/|$)/)?.[1];
+    const description = slug && document.querySelector(selector);
+    if (current && current.slug === slug && current.description === description &&
+        (!current.ui || (current.ui.host.isConnected && current.ui.button.isConnected))) return;
+    current?.ui?.dispose();
+    const request = current = { slug, description };
+    if (!description) return;
+    try {
+      const lesson = await chrome.runtime.sendMessage({ action: "getProblem", slug });
+      if (lesson && request === current && description.isConnected &&
+          location.pathname.split("/")[2] === slug) {
+        request.ui = mount(description, lesson);
+      }
+    } catch (error) {
+      if (chrome.runtime?.id) console.warn("LeetSimple could not load this lesson", error);
+    }
+  }
 
-observer.observe(document.body, {
-    childList: true,
-    subtree: true
-});
-
-// Detect URL changes even without DOM mutations
-// setInterval(() => {
-//     if (currentPath !== location.pathname) {
-//         initialize();
-//     }
-// }, 500);
+  // A client-side route change can reuse the same description element.
+  window.navigation?.addEventListener("currententrychange", sync);
+  window.addEventListener("popstate", sync);
+  window.addEventListener("pagehide", () => {
+    current?.ui?.dispose();
+    current = null;
+  });
+  window.addEventListener("pageshow", sync);
+  new MutationObserver(sync).observe(document.body, { childList: true, subtree: true });
+  sync();
+})();

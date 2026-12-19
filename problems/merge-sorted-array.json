@@ -1,0 +1,77 @@
+{
+  "title": "Merge Sorted Array",
+  "topic": "Arrays",
+  "order": 24,
+  "steps": [
+    {
+      "heading": "Decode the spare space",
+      "caption": "The first array has three real numbers and room for two more. Only the last two zeros are placeholders.",
+      "label": "First array",
+      "values": [
+        0,
+        3,
+        8,
+        0,
+        0
+      ],
+      "fact": "m = 3 • n = 2",
+      "focus": [
+        0,
+        1,
+        2
+      ],
+      "dim": [
+        3,
+        4
+      ]
+    },
+    {
+      "heading": "Meet the second array",
+      "caption": "The second array supplies two new values. Both fit into the spare capacity of the first array.",
+      "label": "Second array",
+      "values": [
+        2,
+        6
+      ],
+      "fact": "Incoming values = [2, 6]",
+      "focus": [
+        0,
+        1
+      ]
+    },
+    {
+      "heading": "Appending alone is insufficient",
+      "caption": "All five values are present here, but two follows eight. The combined list must stay sorted.",
+      "label": "Unsorted candidate",
+      "values": [
+        0,
+        3,
+        8,
+        2,
+        6
+      ],
+      "fact": "Invalid • 8 > 2",
+      "reject": [
+        2,
+        3
+      ]
+    },
+    {
+      "heading": "Write back into the first array",
+      "caption": "Keep the original zero along with three and eight. Fit two and six between their neighbours in increasing order.",
+      "label": "Final first array",
+      "values": [
+        0,
+        2,
+        3,
+        6,
+        8
+      ],
+      "fact": "First array = [0, 2, 3, 6, 8]",
+      "focus": [
+        1,
+        3
+      ]
+    }
+  ]
+}

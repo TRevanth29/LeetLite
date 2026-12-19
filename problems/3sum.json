@@ -1,0 +1,69 @@
+{
+  "title": "3Sum",
+  "topic": "Arrays",
+  "order": 21,
+  "steps": [
+    {
+      "heading": "Pick three slots",
+      "caption": "Find every distinct group of three values that totals zero. Each group needs three different slots.",
+      "label": "Input",
+      "values": [
+        -2,
+        0,
+        2,
+        1,
+        1
+      ],
+      "fact": "Target = 0"
+    },
+    {
+      "heading": "One group balances",
+      "caption": "Negative two cancels out positive two. The zero keeps the total unchanged.",
+      "label": "Input",
+      "values": [
+        -2,
+        0,
+        2,
+        1,
+        1
+      ],
+      "fact": "−2 + 0 + 2 = 0",
+      "focus": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Equal values can be legal",
+      "caption": "The two ones live in different slots. You can take both and combine them with negative two.",
+      "label": "Input",
+      "values": [
+        -2,
+        0,
+        2,
+        1,
+        1
+      ],
+      "fact": "−2 + 1 + 1 = 0",
+      "focus": [
+        0,
+        3,
+        4
+      ]
+    },
+    {
+      "heading": "Count each group once",
+      "caption": "Reordering the same three values gives the same group. Return these two unique triples of values.",
+      "label": "Input",
+      "values": [
+        -2,
+        0,
+        2,
+        1,
+        1
+      ],
+      "fact": "[[-2, 0, 2], [-2, 1, 1]]"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Rotate Array",
+  "topic": "Arrays",
+  "order": 2,
+  "steps": [
+    {
+      "heading": "Picture a circular belt",
+      "caption": "Each item moves right by two positions. An item pushed past the end comes back in on the left.",
+      "label": "Input",
+      "values": [
+        4,
+        8,
+        1,
+        9,
+        3
+      ],
+      "fact": "k = 2",
+      "indices": true
+    },
+    {
+      "heading": "Watch the edge",
+      "caption": "On the first tick, the three falls off the right and appears at the front.",
+      "label": "After one tick",
+      "values": [
+        3,
+        4,
+        8,
+        1,
+        9
+      ],
+      "fact": "1 tick • 3 wraps around",
+      "indices": true,
+      "focus": [
+        0
+      ]
+    },
+    {
+      "heading": "Move everyone again",
+      "caption": "The nine now crosses the edge. The three takes the second spot.",
+      "label": "After two ticks",
+      "values": [
+        9,
+        3,
+        4,
+        8,
+        1
+      ],
+      "fact": "2 ticks • 9 wraps around",
+      "indices": true,
+      "focus": [
+        0,
+        1
+      ]
+    },
+    {
+      "heading": "Check your result",
+      "caption": "The four started at position zero. Two steps to the right put it at position two. Change the original array in place.",
+      "label": "Final positions",
+      "values": [
+        9,
+        3,
+        4,
+        8,
+        1
+      ],
+      "fact": "Final array = [9, 3, 4, 8, 1]",
+      "indices": true,
+      "focus": [
+        2
+      ]
+    }
+  ]
+}

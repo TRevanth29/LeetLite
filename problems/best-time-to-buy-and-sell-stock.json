@@ -1,0 +1,76 @@
+{
+  "title": "Best Time to Buy and Sell Stock",
+  "topic": "Arrays",
+  "order": 11,
+  "steps": [
+    {
+      "heading": "Follow the days",
+      "caption": "Each price belongs to one day, from earliest to latest. You may buy once and sell once on a later day.",
+      "label": "Price by day →",
+      "values": [
+        9,
+        3,
+        5,
+        8,
+        1
+      ],
+      "fact": "Profit = sale price − purchase price"
+    },
+    {
+      "heading": "Time only moves forward",
+      "caption": "Buying at one and selling at nine sounds great. But the day with nine has already passed when one appears.",
+      "label": "Price by day →",
+      "values": [
+        9,
+        3,
+        5,
+        8,
+        1
+      ],
+      "fact": "Invalid • sale before purchase",
+      "reject": [
+        0,
+        4
+      ]
+    },
+    {
+      "heading": "Pick a legal trade",
+      "caption": "Buy at three, wait through five and sell at eight. You earned five.",
+      "label": "Price by day →",
+      "values": [
+        9,
+        3,
+        5,
+        8,
+        1
+      ],
+      "fact": "8 − 3 = 5",
+      "focus": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "Return the profit",
+      "caption": "Five is the best profit here. If every possible trade loses money, you can skip trading and return zero.",
+      "label": "Price by day →",
+      "values": [
+        9,
+        3,
+        5,
+        8,
+        1
+      ],
+      "fact": "Return 5",
+      "focus": [
+        1,
+        3
+      ],
+      "dim": [
+        0,
+        2,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "title": "Merge Intervals",
+  "topic": "Arrays",
+  "order": 23,
+  "steps": [
+    {
+      "heading": "Picture time on a line",
+      "caption": "Each card covers every point from its start to its end, including both endpoints. Combine any connected spans.",
+      "label": "Input",
+      "values": [
+        "1–4",
+        "4–6",
+        "8–9"
+      ],
+      "fact": "3 intervals"
+    },
+    {
+      "heading": "Touching counts",
+      "caption": "The first span ends at four and the second starts at four. They both include that point.",
+      "label": "Input",
+      "values": [
+        "1–4",
+        "4–6",
+        "8–9"
+      ],
+      "fact": "Shared endpoint = 4",
+      "focus": [
+        0,
+        1
+      ]
+    },
+    {
+      "heading": "Cover both spans",
+      "caption": "One continuous span from one through six covers exactly the points in the first two cards.",
+      "label": "Combined spans",
+      "values": [
+        "1–6",
+        "8–9"
+      ],
+      "fact": "[1,4] + [4,6] → [1,6]",
+      "focus": [
+        0
+      ]
+    },
+    {
+      "heading": "Preserve the gap",
+      "caption": "Seven is uncovered. Combining the last two spans would incorrectly include seven, so keep them separate.",
+      "label": "Final intervals",
+      "values": [
+        "1–6",
+        "8–9"
+      ],
+      "fact": "Return [[1,6], [8,9]]",
+      "focus": [
+        0,
+        1
+      ]
+    }
+  ]
+}

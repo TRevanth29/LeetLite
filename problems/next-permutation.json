@@ -1,0 +1,62 @@
+{
+  "title": "Next Permutation",
+  "topic": "Arrays",
+  "order": 13,
+  "steps": [
+    {
+      "heading": "Imagine a dictionary",
+      "caption": "List every distinct arrangement of these values in dictionary order. Your task is to move just one entry forward.",
+      "label": "Input",
+      "values": [
+        1,
+        3,
+        2
+      ],
+      "fact": "Current entry • 1 3 2"
+    },
+    {
+      "heading": "Compare from the left",
+      "caption": "Two, three, one comes later because its first number is bigger. But is it the very next entry?",
+      "label": "A later arrangement",
+      "values": [
+        2,
+        3,
+        1
+      ],
+      "fact": "Later • can we get closer?",
+      "reject": [
+        0
+      ]
+    },
+    {
+      "heading": "Take the smallest increase",
+      "caption": "Two, one, three comes before two, three, one because one beats three at the first difference. It follows our starting entry immediately.",
+      "label": "Next arrangement",
+      "values": [
+        2,
+        1,
+        3
+      ],
+      "fact": "1 3 2 → 2 1 3",
+      "focus": [
+        1
+      ]
+    },
+    {
+      "heading": "What if you are already last?",
+      "caption": "Change the original array in place. For a separate example, three, two, one is last, so it wraps around to the first arrangement.",
+      "label": "Wraparound example",
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "fact": "3 2 1 → 1 2 3",
+      "focus": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

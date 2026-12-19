@@ -1,0 +1,80 @@
+{
+  "title": "Single Number",
+  "topic": "Arrays",
+  "order": 6,
+  "steps": [
+    {
+      "heading": "Spot the unpaired card",
+      "caption": "Every number appears exactly twice except one. Which card has no twin?",
+      "label": "Input",
+      "values": [
+        8,
+        4,
+        6,
+        8,
+        4
+      ],
+      "fact": "One value occurs once"
+    },
+    {
+      "heading": "Twins can be far apart",
+      "caption": "The eights match even though other cards sit between them.",
+      "label": "Input",
+      "values": [
+        8,
+        4,
+        6,
+        8,
+        4
+      ],
+      "fact": "8 appears twice",
+      "focus": [
+        0,
+        3
+      ]
+    },
+    {
+      "heading": "Account for the fours",
+      "caption": "The fours also have a partner. That leaves just one card unmatched.",
+      "label": "Input",
+      "values": [
+        8,
+        4,
+        6,
+        8,
+        4
+      ],
+      "fact": "4 appears twice",
+      "focus": [
+        1,
+        4
+      ],
+      "dim": [
+        0,
+        3
+      ]
+    },
+    {
+      "heading": "Name the card",
+      "caption": "Six appears only once. Return its value. The task also asks for linear time and constant extra space.",
+      "label": "Input",
+      "values": [
+        8,
+        4,
+        6,
+        8,
+        4
+      ],
+      "fact": "Return 6",
+      "focus": [
+        2
+      ],
+      "dim": [
+        0,
+        1,
+        3,
+        4
+      ]
+    }
+  ]
+}

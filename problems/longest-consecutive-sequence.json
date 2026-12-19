@@ -1,0 +1,89 @@
+{
+  "title": "Longest Consecutive Sequence",
+  "topic": "Arrays",
+  "order": 14,
+  "steps": [
+    {
+      "heading": "Look for neighbouring values",
+      "caption": "A sequence here increases by exactly one each time. Its numbers may come from anywhere in the input.",
+      "label": "Input",
+      "values": [
+        8,
+        3,
+        10,
+        2,
+        4,
+        4,
+        5
+      ],
+      "fact": "Find the longest run of values"
+    },
+    {
+      "heading": "Positions can be far apart",
+      "caption": "Two and three are consecutive values even though ten appears between them in the input.",
+      "label": "Input",
+      "values": [
+        8,
+        3,
+        10,
+        2,
+        4,
+        4,
+        5
+      ],
+      "fact": "2 → 3",
+      "focus": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "A repeat adds no length",
+      "caption": "A second four does not extend the sequence. After four we need five.",
+      "label": "Input",
+      "values": [
+        8,
+        3,
+        10,
+        2,
+        4,
+        4,
+        5
+      ],
+      "fact": "2 → 3 → 4 → 5",
+      "focus": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "reject": [
+        5
+      ]
+    },
+    {
+      "heading": "Return the length",
+      "caption": "Eight and ten cannot join this run. The four distinct values from two through five give the longest sequence. Aim for linear time.",
+      "label": "Distinct values for comparison",
+      "values": [
+        2,
+        3,
+        4,
+        5,
+        8,
+        10
+      ],
+      "fact": "Return 4",
+      "focus": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "dim": [
+        4,
+        5
+      ]
+    }
+  ]
+}
