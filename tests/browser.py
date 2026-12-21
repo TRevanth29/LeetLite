@@ -78,8 +78,10 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_viewport_size({"width": 300, "height": 800})
     page.emulate_media(reduced_motion="reduce")
-    toggle = page.locator("#leetsimple-toggle")
-    host = page.locator("#leetsimple-view")
+    toggle = page.locator("#leetlite-toggle")
+    host = page.locator("#leetlite-view")
+    back = host.get_by_role("button", name="Back", exact=True)
+    forward = host.get_by_role("button", name="Next", exact=True)
     intro = page.locator("#intro")
     page.goto("https://leetcode.com/problemset/")
     expect(toggle).to_have_count(0)
@@ -93,32 +95,43 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
         navigate(path.stem)
         expect(toggle).to_have_text("Simplify")
         expect(toggle).to_have_count(1)
-        expect(page.locator("#hint + #leetsimple-toggle svg")).to_have_count(1)
+        expect(page.locator("#hint + #leetlite-toggle svg")).to_have_count(1)
         toggle.click()
         expect(intro).to_be_hidden()
         expect(page.locator("#example")).to_be_visible()
         expect(host.locator("section")).to_have_attribute("aria-label", lesson["title"]+" walkthrough")
+        expect(host.locator("button")).to_have_text(["Back", "Next"])
+        expect(host.locator("input, select, audio")).to_have_count(0)
+        expect(back).to_be_disabled()
+        back.press("Enter")
         for i, step in enumerate(lesson["steps"]):
             if i:
-                host.get_by_title("Next step").click()
+                forward.click()
+            expect(host.locator(".counter")).to_have_text(f"Step {i+1} of {len(lesson['steps'])}")
             expect(host.locator("h3")).to_have_text(step["heading"])
             expect(host.locator(".tile")).to_have_text([str(v) for v in step["values"]])
             expect(host.locator(".fact")).to_have_text(step["fact"])
             assert host.evaluate("""el => [...el.shadowRoot.querySelectorAll('section,.tile,.board')]
                 .every(n => n.scrollWidth <= n.clientWidth + 1)"""), (path, i)
             assert page.evaluate("""() => document.documentElement.scrollWidth <= innerWidth &&
-                [...document.querySelector('#leetsimple-view').shadowRoot.querySelectorAll('button'),
-                document.querySelector('#leetsimple-toggle')].every(n =>
+                [...document.querySelector('#leetlite-view').shadowRoot.querySelectorAll('button'),
+                document.querySelector('#leetlite-toggle')].every(n =>
                 getComputedStyle(n).whiteSpace === 'nowrap' && n.scrollWidth <= n.clientWidth + 1)"""), (path, i)
             n += 1
-        expect(host.get_by_title("Replay")).to_be_visible()
-        host.get_by_title("Previous step").click()
+        expect(forward).to_be_disabled()
+        forward.press("Enter")
+        expect(host.locator("h3")).to_have_text(lesson["steps"][-1]["heading"])
+        for step in reversed(lesson["steps"][:-1]):
+            back.click()
+            expect(host.locator("h3")).to_have_text(step["heading"])
+            expect(host.locator(".tile")).to_have_text([str(v) for v in step["values"]])
+        expect(back).to_be_disabled()
         toggle.click()
         expect(intro).to_be_visible()
         expect(host).to_be_hidden()
     print("Checked", n, "steps")
     toggle.click()
-    host.get_by_title("Next step").click()
+    forward.click()
     assert host.evaluate("el => el.shadowRoot.getAnimations().length === 0")
     page.emulate_media(reduced_motion="no-preference")
     page.set_viewport_size({"width": 580, "height": 800})
@@ -137,58 +150,53 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
     page.set_viewport_size({"width": 580, "height": 800})
     # A moving header may be hydrated, replaced, or lack Hint altogether.
     page.evaluate("document.querySelector('#hint').remove()")
-    expect(page.locator("#actions > #leetsimple-toggle")).to_have_count(1)
+    expect(page.locator("#actions > #leetlite-toggle")).to_have_count(1)
     page.evaluate("""() => {
       const hint = document.createElement("div");
       hint.id = "hint";
       hint.innerHTML = "<span>Hint</span>";
       document.querySelector('#actions').append(hint);
     }""")
-    expect(page.locator("#hint + #leetsimple-toggle")).to_have_count(1)
+    expect(page.locator("#hint + #leetlite-toggle")).to_have_count(1)
     expect(host).to_be_visible()
     page.evaluate("document.querySelector('#actions').remove()")
-    expect(page.locator("#leetsimple-toggle[data-fallback]")).to_be_visible()
+    expect(page.locator("#leetlite-toggle[data-fallback]")).to_be_visible()
     page.evaluate("""() => {
         const row = document.createElement('div');
         row.id = "actions";
         document.querySelector('h2').after(row);
         row.innerHTML = '<div>Topics</div><div id="hint">Hint</div>';
     }""")
-    expect(page.locator("#hint + #leetsimple-toggle")).to_be_visible()
+    expect(page.locator("#hint + #leetlite-toggle")).to_be_visible()
     expect(host).to_be_visible()
     page.goto(BASE+"two-sum/description/")
     toggle.click()
-    host.locator("select").select_option("2")
-    host.get_by_title("Play", exact=True).click()
-    expect(host.locator("h3")).to_have_text("Can we use four twice?", timeout=8000)
-    host.get_by_title("Pause").click()
-    host.locator("input").press("End")
-    expect(host.locator(".fact")).to_have_text("Return [1, 3]")
+    forward.press("Enter")
+    expect(host.locator("h3")).to_have_text("Can we use four twice?")
+    forward.press("Enter")
+    expect(host.locator(".fact")).to_have_text("3 + 5 = 8")
     if os.getenv("SCREENSHOTS"):
-        page.wait_for_timeout(600)
-        page.screenshot(path="/tmp/lesson.png")
-        host.locator("input").press("ArrowLeft")
-        host.locator("select").select_option("1")
         page.locator("h2").click()
-        page.wait_for_timeout(500)
-        rect = host.bounding_box()
-        page.screenshot(path="/tmp/preview.png",clip={"x":0,"y":0,"width":580,"height":int(rect["y"]+rect["height"]+20)})
-        host.locator("input").press("End")
-    host.get_by_title("Replay").click()
-    expect(host.locator("h3")).to_have_text("Pick two different slots")
+        page.wait_for_timeout(350)
+        page.screenshot(path="/tmp/lesson.png")
     toggle.click()
     toggle.click()
-    expect(host.get_by_title("Play", exact=True)).to_be_visible()
+    expect(host.locator(".counter")).to_have_text("Step 3 of 4")
+    forward.press("Enter")
+    expect(forward).to_be_focused()
+    expect(host.locator(".fact")).to_have_text("Return [1, 3]")
+    back.press("Enter")
+    expect(host.locator(".counter")).to_have_text("Step 3 of 4")
     navigate("rotate-image")
     expect(intro).to_be_visible()
     toggle.click()
-    host.get_by_title("Next step").click()
-    # Measure a real tile move, not idle frames between two autoplay steps.
+    forward.click()
+    # Measure one manual step with moving tiles.
     motion = host.evaluate("""async el => {
         const root = el.shadowRoot;
         const frame = () => new Promise(requestAnimationFrame);
         await frame();
-        root.querySelector('[title="Next step"]').click();
+        root.querySelector('.next').click();
         const moves = root.getAnimations().filter(a => a.effect.target.matches('.tile')).length;
         const frames = [];
         do { frames.push(await frame()); } while (root.getAnimations().length && frames.length < 90);
@@ -208,10 +216,10 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
             let stamp = 0;
             window.requestAnimationFrame = cb => original(() => cb(stamp += 60));
             try {
-                root.querySelector('[title="Previous step"]').click();
+                root.querySelector('.back').click();
                 await new Promise(resolve => original(() => original(() => original(resolve))));
                 const done = !root.getAnimations().length;
-                root.querySelector('[title="Next step"]').click();
+                root.querySelector('.next').click();
                 return done && !root.getAnimations().length;
             } finally { window.requestAnimationFrame = original; }
         }""")
@@ -266,6 +274,8 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
     else:
         worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
         popup.goto(worker.url.rsplit("/", 1)[0] + "/lessons.html")
+    expect(popup.locator("h1")).to_have_text("LeetLite")
+    expect(popup).to_have_title("LeetLite lessons")
     expect(popup.locator("a")).to_have_count(len(list((ROOT / "problems").glob("*.json"))))
     popup.set_viewport_size({"width": 300, "height": 480})
     assert popup.evaluate("document.documentElement.scrollWidth <= innerWidth")
