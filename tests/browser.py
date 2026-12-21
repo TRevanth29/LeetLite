@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+from urllib.parse import quote, urlsplit
 import tempfile
 
 from playwright.sync_api import sync_playwright, expect
@@ -46,7 +47,7 @@ BASE = "https://leetcode.com/problems/"
 errors = []
 with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
     context = pw.chromium.launch_persistent_context(
-        profile, executable_path=os.getenv("CHROMIUM"),
+        profile, accept_downloads=True, executable_path=os.getenv("CHROMIUM"),
         channel="chromium", headless=True,
         ignore_default_args=["--disable-extensions"],
         args=[f"--disable-extensions-except={ROOT}", f"--load-extension={ROOT}"])
@@ -71,7 +72,7 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
         """ + (ROOT / "background.js").read_text()
         scripts = (ROOT / "player.js").read_text() + (ROOT / "content.js").read_text()
         style = (ROOT / "styles.css").read_text()
-        context.add_init_script("document.addEventListener('DOMContentLoaded', () => {"
+        context.add_init_script("if (location.hostname === 'leetcode.com') document.addEventListener('DOMContentLoaded', () => {"
             + "const css=document.createElement('style');css.textContent=" + json.dumps(style)
             + ";document.head.append(css);" + shim + scripts + "});")
     page = context.new_page()
@@ -253,38 +254,84 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
 
     print("Navigation, controls and restoration passed")
 
-    # Verify search and links with an actual extension page or a split directory fixture.
+    # Exercise the packaged popup, including directories returned in batches.
     popup = context.new_page()
+    popup.on("pageerror", lambda error: errors.append(str(error)))
+    popup.set_viewport_size({"width": 292, "height": 440})
+    files = sorted(path.name for path in (ROOT / "problems").glob("*.json"))
     if os.getenv("FIXTURE_RUNTIME"):
-        popup.set_content((ROOT / "lessons.html").read_text().replace(
-            '<script defer src="lessons.js"></script>', ''))
-        popup.add_style_tag(path=ROOT / "lessons.css")
-        popup.evaluate("""data => {
+        # Serve the packaged assets with a shared origin so the JSON download
+        # uses the same browser behaviour as an extension page.
+        def serve_asset(route):
+            asset = (ROOT / urlsplit(route.request.url).path.lstrip("/")).resolve()
+            if asset.is_relative_to(ROOT) and asset.is_file():
+                route.fulfill(path=asset)
+            else:
+                route.abort()
+
+        context.route("https://leetlite.test/**", serve_asset)
+        popup_url = "https://leetlite.test/lessons.html"
+        popup.add_init_script("""
+          const params = new URLSearchParams(location.search);
+          const files = JSON.parse(params.get("files") || "[]");
+          const entries = files.map(name => ({name, isFile: true}));
+          entries.push({name: "README.md", isFile: true}, {name: "sub.json", isFile: false});
+          const batches = [entries.slice(0, 3), entries.slice(3), []];
+          const folder = {createReader: () => ({readEntries: cb => cb(batches.shift())})};
           window.chrome ??= {};
-          const entries = Object.keys(data).map(path => ({isFile:true, name:path.split('/')[1]}));
-          const batches = [entries.slice(0,3), entries.slice(3), []];
-          const directory = {createReader: () => ({readEntries: cb => cb(batches.shift())})};
-          chrome.runtime = {
-            getPackageDirectoryEntry: resolve => resolve({ getDirectory: (p, opts, cb) => cb(directory) }),
-            getURL: path => path
-          };
-          window.fetch = async path => ({json: async () => data[path]});
-        }""", data)
-        popup.add_script_tag(path=ROOT / "lessons.js")
+          chrome.runtime = {getPackageDirectoryEntry: cb => cb({
+            getDirectory: (path, opts, ok, fail) =>
+              path === 'problems' && !params.has("fail") ? ok(folder) : fail(new Error())
+          })};
+        """)
+
+        def fixture(names):
+            return popup_url + "?files=" + quote(json.dumps(names))
+
+        popup.goto(fixture(files))
     else:
         worker = context.service_workers[0] if context.service_workers else context.wait_for_event("serviceworker")
         popup.goto(worker.url.rsplit("/", 1)[0] + "/lessons.html")
     expect(popup.locator("h1")).to_have_text("LeetLite")
-    expect(popup).to_have_title("LeetLite lessons")
-    expect(popup.locator("a")).to_have_count(len(list((ROOT / "problems").glob("*.json"))))
-    popup.set_viewport_size({"width": 300, "height": 480})
-    assert popup.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    if os.getenv("SCREENSHOTS"):
-        popup.screenshot(path="/tmp/popup.png")
-    popup.locator("input").fill("two sum")
+    expect(popup).to_have_title("LeetLite")
+    expect(popup.locator("#count")).to_have_text(str(len(files)))
+    expect(popup.locator("#label")).to_have_text("Questions simplified")
     expect(popup.locator("a")).to_have_count(1)
-    expect(popup.locator("a")).to_have_attribute("href", BASE + "two-sum/description/")
-    popup.locator("input").fill("xxxx")
-    expect(popup.locator("#status")).to_have_text("No matching lessons")
+    expect(popup.locator("nav, ul, ol, input")).to_have_count(0)
+    assert popup.locator("img").evaluate("el => el.complete && el.naturalWidth === 128")
+    link = popup.get_by_role("link", name="Contribute")
+    expect(link).to_have_attribute("href", "contribute.html")
+    for theme in ["light", "dark"]:
+        popup.emulate_media(color_scheme=theme)
+        for width in [240, 292]:
+            popup.set_viewport_size({"width": width, "height": 440})
+            assert popup.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            assert link.evaluate("el => el.scrollWidth <= el.clientWidth")
+        if os.getenv("SCREENSHOTS"):
+            popup.locator("body").screenshot(path=f"/tmp/popup-{theme}.png")
+    popup.keyboard.press("Tab")
+    expect(link).to_be_focused()
+    assert link.evaluate("el => getComputedStyle(el).outlineStyle !== 'none'")
+    with context.expect_page() as opened:
+        link.click()
+    guide = opened.value
+    expect(guide).to_have_title("Contribute to LeetLite")
+    expect(guide.locator("a.action")).to_have_attribute(
+        "href", "https://github.com/TRevanth29/LeetLite/blob/main/CONTRIBUTING.md")
+    with guide.expect_download() as downloaded:
+        guide.locator("a[download]").click()
+    assert json.loads(downloaded.value.path().read_text())["title"] == "Two Sum"
+    guide.close()
+    if os.getenv("FIXTURE_RUNTIME"):
+        popup.goto(fixture(files + ["new-lesson.json"]))
+        expect(popup.locator("#count")).to_have_text(str(len(files) + 1))
+        popup.goto(fixture(files[:1]))
+        expect(popup.locator("#label")).to_have_text("Question simplified")
+        popup.goto(fixture([]))
+        expect(popup.locator("#count")).to_have_text("0")
+        popup.goto(popup_url + "?fail")
+        expect(popup.locator("#label")).to_have_text("Question count unavailable")
+        expect(link).to_be_visible()
+    assert not errors, errors
     context.close()
-    print("Lesson catalogue passed")
+    print("Popup count, layout, focus and contribution guide passed")

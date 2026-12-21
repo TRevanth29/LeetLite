@@ -4,33 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Find step-by-step LeetCode walkthroughs from Striver’s A2Z sheet.">
+  <meta name="description" content="Check how many questions LeetLite covers and contribute a walkthrough.">
   <meta property="og:title" content="LeetLite">
-  <meta property="og:description" content="Explore examples directly inside the problem description.">
+  <meta property="og:description" content="Explore illustrated examples in LeetCode problem descriptions.">
   <meta property="og:image" content="preview.png">
   <meta property="og:image:alt" content="LeetLite in light and dark mode with Back and Next controls">
-  <title>LeetLite lessons</title>
+  <title>LeetLite</title>
+  <link rel="icon" href="icons/leetlite-32.png">
   <link rel="stylesheet" href="lessons.css">
   <script defer src="lessons.js"></script>
 </head>
-<body>
-  <header>
-    <div class="title">
-      <h1>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-          <path d="M10 2C11.6 9 12 10 19 12C12 14 11.6 15 10 22C8.4 15 8 14 1 12C8 10 8.4 9 10 2ZM19 0L20.2 3.8L24 5L20.2 6.2L19 10L17.8 6.2L14 5L17.8 3.8Z"/>
-        </svg>
-        LeetLite
-      </h1>
-      <p id="status" role="status">Loading…</p>
-    </div>
-    <label>
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+<body class="popup">
+  <main>
+    <h1><img src="icons/leetlite-128.png" width="32" height="32" alt="">LeetLite</h1>
+    <p role="status" aria-atomic="true">
+      <strong id="count">…</strong>
+      <span id="label">Counting questions</span>
+    </p>
+    <a class="action" href="contribute.html" target="_blank" rel="noopener noreferrer">
+      Contribute
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 12.5l9-9m-8 0h8v8"/>
       </svg>
-      <input type="search" aria-label="Search lessons" placeholder="Find a problem" autofocus>
-    </label>
-  </header>
-  <nav id="list" aria-label="Problem list"></nav>
+    </a>
+  </main>
 </body>
 </html>
