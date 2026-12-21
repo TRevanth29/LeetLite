@@ -1,47 +1,31 @@
-// Discover packaged lessons so adding one file also adds its catalogue entry.
-async function readLessons() {
-  const root = await new Promise(resolve => chrome.runtime.getPackageDirectoryEntry(resolve));
+// Each validated problem has one slug-named JSON file. Read all batches on
+// every open so an updated package never needs a separate count or index.
+async function countQuestions() {
+  const root = await new Promise((resolve, reject) => {
+    chrome.runtime.getPackageDirectoryEntry(entry => {
+      if (chrome.runtime.lastError || !entry) reject(new Error("Cannot read extension files"));
+      else resolve(entry);
+    });
+  });
   const folder = await new Promise((resolve, reject) =>
     root.getDirectory("problems", {}, resolve, reject));
   const reader = folder.createReader();
-  const files = [];
+  let total = 0;
   while (true) {
     const batch = await new Promise((resolve, reject) => reader.readEntries(resolve, reject));
-    if (!batch.length) break;
-    files.push(...batch.filter(file => file.isFile && /^[a-z0-9-]+\.json$/.test(file.name)));
+    if (!batch.length) return total;
+    for (const entry of batch) {
+      if (entry.isFile && /^[a-z0-9-]+\.json$/.test(entry.name)) total++;
+    }
   }
-  const lessons = await Promise.all(files.map(async file => {
-    const response = await fetch(chrome.runtime.getURL("problems/" + file.name));
-    const { title, topic, order } = await response.json();
-    return { title, topic, order, slug: file.name.slice(0, -5) };
-  }));
-  return lessons.sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
 }
 
-const statusLine = document.querySelector("#status");
-const searchBox = document.querySelector("input");
-const list = document.querySelector("#list");
-readLessons().then(lessons => {
-  function render() {
-    const query = searchBox.value.trim().toLowerCase();
-    const results = lessons.filter(item =>
-      [item.title, item.topic, item.slug].join(" ").toLowerCase().includes(query));
-    statusLine.textContent = results.length ?
-      `${results.length} lesson${results.length === 1 ? "" : "s"}` : "No matching lessons";
-    list.replaceChildren();
-    for (const item of results) {
-      const link = document.createElement("a");
-      link.href = "https://leetcode.com/problems/" + item.slug + "/description/";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = item.title;
-      list.append(link);
-    }
-    list.scrollTop = 0;
-  }
-  searchBox.addEventListener("input", render);
-  render();
+const count = document.querySelector("#count");
+const label = document.querySelector("#label");
+countQuestions().then(total => {
+  count.textContent = total.toLocaleString("en");
+  label.textContent = total === 1 ? "Question simplified" : "Questions simplified";
 }).catch(() => {
-  statusLine.textContent = "Could not read packaged lessons. Reload the extension.";
-  searchBox.disabled = true;
+  count.textContent = "—";
+  label.textContent = "Question count unavailable";
 });

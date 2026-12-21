@@ -4,7 +4,7 @@ Pick a problem from Striver’s A2Z sheet that has a matching LeetCode page. Wri
 
 ## One file per problem
 
-Copy `problems/two-sum.json` or `problems/rotate-image.json` to `problems/<slug>.json`. The slug is the part of the URL after `/problems/` and before the next slash. The extension discovers files automatically. Use a unique positive `order` number for the catalogue, a short `topic`, a `title` and at least two `steps`.
+Copy `problems/two-sum.json` or `problems/rotate-image.json` to `problems/<slug>.json`. The slug is the part of the URL after `/problems/` and before the next slash. The popup counts every new slug-named JSON file automatically when it is installed. Keep a unique positive `order` number for the reading order, a short `topic`, a `title` and at least two `steps`.
 
 Each step is a complete picture. The player moves tiles of equal value from their previous positions. Duplicate values are matched by occurrence from left to right. Choose small inputs so every tile is legible on a narrow screen.
 

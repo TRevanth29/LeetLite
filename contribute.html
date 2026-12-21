@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Write and submit a new illustrated question for LeetLite.">
+  <title>Contribute to LeetLite</title>
+  <link rel="icon" href="icons/leetlite-32.png">
+  <link rel="stylesheet" href="lessons.css">
+  <script defer src="contribute.js"></script>
+</head>
+<body class="guide">
+  <main>
+    <h1><img src="icons/leetlite-128.png" alt="" width="32" height="32">Contribute to LeetLite</h1>
+    <ol>
+      <li>Choose a problem from Striver’s A2Z sheet with a LeetCode page that still needs a walkthrough.</li>
+      <li><a id="sample" href="problems/two-sum.json">Open the example JSON file</a>. Save your copy in <code>problems/</code> using the problem’s URL slug as the filename, such as <code>example-problem.json</code>.</li>
+      <li>Choose a unique order number. Write an original example and explain one idea per step. Leave the algorithm for the reader to figure out.</li>
+      <li>Run <code>node tests/validate.mjs</code> in the repository. Reload the extension, try both directions, then submit your JSON file in a pull request.</li>
+    </ol>
+    <a class="action" href="https://github.com/TRevanth29/LeetLite/blob/main/CONTRIBUTING.md">GitHub contribution guide</a>
+    <p>If the repository is private, you’ll need collaborator access to open the GitHub guide and submit your changes.</p>
+  </main>
+</body>
+</html>

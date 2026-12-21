@@ -9,10 +9,16 @@ LeetLite puts a self-paced walkthrough in the LeetCode description area. Each le
 1. Download and unzip the extension or check out this branch.
 2. Open `chrome://extensions`, enable Developer mode and choose **Load unpacked**.
 3. Select the directory containing `manifest.json`. Refresh any open LeetCode tabs.
-4. Click the extension icon to find a problem, or open [Rotate Image](https://leetcode.com/problems/rotate-image/description/). Choose **Simplify** beside **Hint**. On problems without a hint, look at the end of the same row. If the header is unavailable, a small fallback button appears above the statement.
+4. Open [Rotate Image](https://leetcode.com/problems/rotate-image/description/). Choose **Simplify** beside **Hint**. On problems without a hint, look at the end of the same row. If the header is unavailable, a small fallback button appears above the statement.
 5. Choose **Next** or **Back** to move one step at a time. **Show Original** restores the statement. Open **Simplify** again on the same problem to pick up where you left off.
 
 The player respects reduced motion. If the browser takes longer than 41.7 ms between sampled frames, the current lesson switches to instant transitions. If the original example boundary is unclear, use **Show Original** to see the full text and constraints.
+
+## Toolbar popup
+
+Click the LeetLite icon to see how many questions your installed copy supports. Choose **Contribute** for a downloadable JSON example, instructions and the GitHub contribution guide. The guide and example work offline. Opening the repository requires access while it is private.
+
+The popup recounts the slug-named JSON files in `problems/` every time it opens. Each new question counts once. Editing an existing walkthrough keeps the total unchanged. For an unpacked extension, pull the merged changes and reload the extension. Packaged installs reflect new lessons after updating to a release that includes them.
 
 ## Coverage
 
@@ -55,7 +61,7 @@ The first collection follows the Arrays section of [Striver’s A2Z DSA Sheet](h
 - `content.js` watches for client-side navigation and description replacement. It requests a lesson by URL slug, ignores stale responses and restores hidden elements on teardown.
 - `background.js` reads only packaged lesson JSON and the private player stylesheet. No API keys, analytics, accounts or remote lesson service are required.
 - `player.js` renders a shadow DOM board, moves matching values between steps and updates the caption when you choose Back or Next. Each scene can be displayed independently. The page button, player and toolbar popup use separate styles in `styles.css`, `player.css` and `lessons.css`.
-- `lessons.js` discovers packaged JSON files when the toolbar popup opens.
+- `lessons.js` counts packaged JSON files when the toolbar popup opens.
 - The extension runs on leetcode.com so that navigating from the problem list works. Its controls appear only when the problem slug and description element match a packaged lesson.
 
 ## Contributing and testing
