@@ -27,16 +27,14 @@ readLessons().then(lessons => {
     const results = lessons.filter(item =>
       [item.title, item.topic, item.slug].join(" ").toLowerCase().includes(query));
     statusLine.textContent = results.length ?
-      `Striver’s A2Z · ${results.length} lesson${results.length === 1 ? "" : "s"}` : "No matching lessons";
+      `${results.length} lesson${results.length === 1 ? "" : "s"}` : "No matching lessons";
     list.replaceChildren();
     for (const item of results) {
       const link = document.createElement("a");
       link.href = "https://leetcode.com/problems/" + item.slug + "/description/";
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      const number = document.createElement("span");
-      number.textContent = String(item.order).padStart(2, "0");
-      link.append(number, item.title);
+      link.textContent = item.title;
       list.append(link);
     }
     list.scrollTop = 0;

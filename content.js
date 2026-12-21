@@ -9,11 +9,11 @@
     let block = description;
     for (let depth = 0; block && depth < 5; depth++, block = block.parentElement) {
       let candidate = block.previousElementSibling;
-      while (candidate?.matches("#leetsimple-toggle, #leetsimple-view")) {
+      while (candidate?.matches("#leetlite-toggle, #leetlite-view")) {
         candidate = candidate.previousElementSibling;
       }
       if (!candidate) continue;
-      const chips = [...candidate.children].filter(child => child.id !== "leetsimple-toggle");
+      const chips = [...candidate.children].filter(child => child.id !== "leetlite-toggle");
       if (chips.length > 12) continue;
       const read = el => (el.getAttribute("aria-label") || el.textContent).trim();
       const hint = chips.find(el => /^hints?$/i.test(read(el)));
@@ -26,8 +26,8 @@
   function makeToggle() {
     const button = document.createElement("button");
     button.type = "button";
-    button.id = "leetsimple-toggle";
-    button.setAttribute("aria-controls", "leetsimple-view");
+    button.id = "leetlite-toggle";
+    button.setAttribute("aria-controls", "leetlite-view");
     button.setAttribute("aria-expanded", "false");
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 24 24");
@@ -45,7 +45,7 @@
   function mount(description, lesson) {
     const { button, label } = makeToggle();
     const host = document.createElement("div");
-    host.id = "leetsimple-view";
+    host.id = "leetlite-view";
     host.hidden = true;
     description.before(host);
 
@@ -53,11 +53,11 @@
     function placeButton() {
       const target = findActions(description);
       if (actions !== target?.row) {
-        actions?.classList.remove("leetsimple-actions");
+        actions?.classList.remove("leetlite-actions");
         actions = target?.row;
       }
       if (actions) {
-        actions.classList.add("leetsimple-actions");
+        actions.classList.add("leetlite-actions");
         if (target.anchor.nextElementSibling !== button) target.anchor.after(button);
       } else if (host.previousElementSibling !== button) {
         host.before(button);
@@ -68,8 +68,8 @@
     let player;
     let hidden = [];
     function restore() {
-      player?.pause();
-      hidden.forEach(node => node.classList.remove("leetsimple-hidden"));
+      player?.cancelMotion();
+      hidden.forEach(node => node.classList.remove("leetlite-hidden"));
       hidden = [];
       host.hidden = true;
       label.textContent = "Simplify";
@@ -86,7 +86,7 @@
       const hasLooseText = Array.from(description.childNodes).some(node =>
         node.nodeType === Node.TEXT_NODE && node.textContent.trim());
       hidden = boundary > 0 && !hasLooseText ? children.slice(0, boundary) : [description];
-      hidden.forEach(node => node.classList.add("leetsimple-hidden"));
+      hidden.forEach(node => node.classList.add("leetlite-hidden"));
       host.hidden = false;
       label.textContent = "Show Original";
       button.setAttribute("aria-expanded", "true");
@@ -97,7 +97,7 @@
       dispose() {
         restore();
         player?.destroy();
-        actions?.classList.remove("leetsimple-actions");
+        actions?.classList.remove("leetlite-actions");
         button.remove();
         host.remove();
       }
@@ -123,7 +123,7 @@
         request.ui = mount(description, lesson);
       }
     } catch (error) {
-      if (chrome.runtime?.id) console.warn("LeetSimple could not load this lesson", error);
+      if (chrome.runtime?.id) console.warn("LeetLite could not load this lesson", error);
     }
   }
 
