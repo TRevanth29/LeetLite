@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+git import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 
 const directory = new URL("../problems/", import.meta.url);
