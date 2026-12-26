@@ -258,7 +258,7 @@ with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
     expect(page.locator("[data-track-load]")).to_be_visible()
     expect(host.get_by_role("status")).to_have_text("Sorry, not available. You’re on your own!")
     host.locator("img").evaluate("el => el.decode()")
-    contribute = host.get_by_role("link", name="Contribute simplified version", exact=True)
+    contribute = host.get_by_role("link", name="Contribute simplified version", exact=False)
     expect(contribute).to_have_attribute("href", "https://github.com/TRevanth29/LeetLite")
     expect(contribute).to_have_attribute("target", "_blank")
     page.keyboard.press("Tab")

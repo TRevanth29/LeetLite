@@ -56,7 +56,7 @@
     link.href = "https://github.com/TRevanth29/LeetLite";
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = "Contribute simplified version";
+    link.textContent = "Contribute simplified version ↗\uFE0E";
     bubble.append(message, link);
     card.append(mascot, bubble);
     host.replaceChildren(card);

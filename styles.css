@@ -60,10 +60,10 @@
 #leetlite-view { min-width: 0; max-width: 100%; }
 
 #leetlite-view .leetlite-missing {
-  --bubble: hsl(36 85% 95%);
-  --ink: hsl(36 50% 16%);
-  --accent: hsl(36 100% 27%);
-  --button-text: white;
+   --bubble: #fffcfa;
+  --ink: #2b211c;
+  --accent: #38241b;
+  --button-text: #fffaf6;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -76,10 +76,10 @@
 }
 
 :is(html.dark, html[data-theme="dark"]) #leetlite-view .leetlite-missing {
-  --bubble: hsl(36 26% 18%);
-  --ink: hsl(36 90% 93%);
-  --accent: hsl(36 100% 66%);
-  --button-text: hsl(36 70% 11%);
+  --bubble: #26201d;
+  --ink: #fff7f1;
+  --accent: #ffad68;
+  --button-text: #351d10;
 }
 
 #leetlite-view .leetlite-missing img {
@@ -109,7 +109,7 @@
   align-items: center;
   min-height: 34px;
   padding-inline: 10px;
-  border-radius: 999px;
+  border-radius: 12.5px;
   background: var(--accent);
   color: var(--button-text);
   font: 600 12px/16px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
