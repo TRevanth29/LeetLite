@@ -30,7 +30,7 @@ body {
 }
 .popup {
   width: 292px;
-  min-width: 292px;
+  max-width: 100%;
   height: auto;
   padding: 8px;
 }

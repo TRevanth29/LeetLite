@@ -42,7 +42,27 @@
     return { button, label };
   }
 
-  function mount(description, lesson) {
+  function showMissing(host) {
+    const card = document.createElement("div");
+    card.className = "leetlite-missing";
+    const mascot = document.createElement("img");
+    mascot.src = chrome.runtime.getURL("icons/leetkit.webp");
+    mascot.alt = "";
+    const bubble = document.createElement("div");
+    const message = document.createElement("p");
+    message.setAttribute("role", "status");
+    message.textContent = "Sorry, not available. You’re on your own!";
+    const link = document.createElement("a");
+    link.href = "https://github.com/TRevanth29/LeetLite";
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Contribute simplified version";
+    bubble.append(message, link);
+    card.append(mascot, bubble);
+    host.replaceChildren(card);
+  }
+
+  function mount(description, slug) {
     const { button, label } = makeToggle();
     const host = document.createElement("div");
     host.id = "leetlite-view";
@@ -72,13 +92,40 @@
       hidden.forEach(node => node.classList.remove("leetlite-hidden"));
       hidden = [];
       host.hidden = true;
+      if (!player) host.replaceChildren();
       label.textContent = "Simplify";
       button.setAttribute("aria-expanded", "false");
     }
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
       if (!host.hidden) return restore();
-      player ??= createLessonPlayer(host, lesson);
+      if (button.hasAttribute("aria-busy")) return;
+      // Reuse an open lesson's progress, but always retry a missing file.
+      if (!player) {
+        button.setAttribute("aria-busy", "true");
+        let lesson;
+        try {
+          lesson = await chrome.runtime.sendMessage({ action: "getProblem", slug });
+        } catch (error) {
+          if (chrome.runtime?.id) console.warn("LeetLite could not load this lesson", error);
+        } finally {
+          button.removeAttribute("aria-busy");
+        }
+        if (current?.ui?.host !== host || !host.isConnected || !description.isConnected ||
+            location.pathname.split("/")[2] !== slug) return;
+        if (!lesson) {
+          label.textContent = chrome.runtime?.id ? "Try again" : "Refresh page";
+          return;
+        }
+        if (lesson.missing) {
+          showMissing(host);
+          host.hidden = false;
+          label.textContent = "Dismiss";
+          button.setAttribute("aria-expanded", "true");
+          return;
+        }
+        player = createLessonPlayer(host, lesson);
+      }
       // Keep native examples and constraints in place when the boundary is clear.
       const children = Array.from(description.children);
       const boundary = children.findIndex(child =>
@@ -104,27 +151,17 @@
     };
   }
 
-  async function sync() {
+  function sync() {
     if (suspended) return;
     const slug = location.pathname.match(/^\/problems\/([a-z0-9-]+)(?:\/|$)/)?.[1];
     const description = slug && document.querySelector(selector);
     if (current && current.slug === slug && current.description === description &&
-        (!current.ui || current.ui.host.isConnected)) {
-      current.ui?.placeButton();
+        current.ui.host.isConnected) {
+      current.ui.placeButton();
       return;
     }
-    current?.ui?.dispose();
-    const request = current = { slug, description };
-    if (!description) return;
-    try {
-      const lesson = await chrome.runtime.sendMessage({ action: "getProblem", slug });
-      if (lesson && request === current && description.isConnected &&
-          location.pathname.split("/")[2] === slug) {
-        request.ui = mount(description, lesson);
-      }
-    } catch (error) {
-      if (chrome.runtime?.id) console.warn("LeetLite could not load this lesson", error);
-    }
+    current?.ui.dispose();
+    current = description ? { slug, description, ui: mount(description, slug) } : null;
   }
 
   // A client-side route change can reuse the same description element.

@@ -1,7 +1,10 @@
 // Keep the shadow stylesheet private to the extension, like the lesson files.
 let stylesheet;
 async function readLesson(slug) {
-  const response = await fetch(chrome.runtime.getURL(`problems/${slug}.json`));
+  // Chromium can reject fetch for an absent packaged file instead of returning 404.
+  const url = chrome.runtime.getURL(`problems/${slug}.json`);
+  const response = await fetch(url, { cache: "no-store" }).catch(() => null);
+  if (!response || response.status === 404) return { missing: true };
   if (!response.ok) return null;
   const lesson = await response.json();
   if (!lesson?.steps?.length) return null;

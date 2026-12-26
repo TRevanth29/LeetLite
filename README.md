@@ -14,6 +14,12 @@ LeetLite puts a self-paced walkthrough in the LeetCode description area. Each le
 
 The player respects reduced motion. If the browser takes longer than 41.7 ms between sampled frames, the current lesson switches to instant transitions. If the original example boundary is unclear, use **Show Original** to see the full text and constraints.
 
+## When a lesson is missing
+
+Choose **Simplify** to check for a walkthrough. If one is missing, the LeetLite kitten appears above the original statement. Choose **Contribute simplified version** to open the GitHub repository in a new tab or **Dismiss** to close the notice.
+
+LeetLite checks for the problem’s JSON file again on the next **Simplify** click. For an unpacked install, pull the new files, reload LeetLite at `chrome://extensions` and refresh open LeetCode tabs. Packaged installs get new lessons with the extension update that includes them. A GitHub merge alone does not update an installed extension.
+
 ## Toolbar popup
 
 Click the LeetLite icon to see how many questions your installed copy supports. Choose **Contribute** for a downloadable JSON example, instructions and the GitHub contribution guide. The guide and example work offline. Opening the repository requires access while it is private.
@@ -62,7 +68,7 @@ The first collection follows the Arrays section of [Striver’s A2Z DSA Sheet](h
 - `background.js` reads only packaged lesson JSON and the private player stylesheet. No API keys, analytics, accounts or remote lesson service are required.
 - `player.js` renders a shadow DOM board, moves matching values between steps and updates the caption when you choose Back or Next. Each scene can be displayed independently. The page button, player and toolbar popup use separate styles in `styles.css`, `player.css` and `lessons.css`.
 - `lessons.js` counts packaged JSON files when the toolbar popup opens.
-- The extension runs on leetcode.com so that navigating from the problem list works. Its controls appear only when the problem slug and description element match a packaged lesson.
+- The extension runs on leetcode.com so that navigating from the problem list works. The Simplify button appears when a problem URL and description are present.
 
 ## Contributing and testing
 

@@ -1,7 +1,9 @@
 """Run the unpacked MV3 extension on intercepted LeetCode routes in Chromium."""
+import base64
 import json
 import os
 from pathlib import Path
+import shutil
 from urllib.parse import quote, urlsplit
 import tempfile
 
@@ -45,12 +47,16 @@ FIXTURE = """
 </main></body></html>"""
 BASE = "https://leetcode.com/problems/"
 errors = []
-with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
+with tempfile.TemporaryDirectory() as temp, sync_playwright() as pw:
+    # Install a disposable copy so we can add a lesson while the tab is open.
+    profile = Path(temp) / "profile"
+    extension = shutil.copytree(ROOT, Path(temp) / "extension",
+                                ignore=shutil.ignore_patterns(".git", "node_modules", ".venv"))
     context = pw.chromium.launch_persistent_context(
         profile, accept_downloads=True, executable_path=os.getenv("CHROMIUM"),
         channel="chromium", headless=True,
         ignore_default_args=["--disable-extensions"],
-        args=[f"--disable-extensions-except={ROOT}", f"--load-extension={ROOT}"])
+        args=[f"--disable-extensions-except={extension}", f"--load-extension={extension}"])
     context.route("https://leetcode.com/**", lambda route: route.fulfill(
         content_type="text/html", body=FIXTURE))
     # Headless Shell lacks extension support. Its optional fixture adapter runs
@@ -59,16 +65,20 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
         data = {str(path.relative_to(ROOT)): json.loads(path.read_text())
                 for path in (ROOT / "problems").glob("*.json")}
         data["player.css"] = (ROOT / "player.css").read_text()
+        data["icons/leetkit.webp"] = "data:image/webp;base64," + base64.b64encode(
+            (ROOT / "icons/leetkit.webp").read_bytes()).decode()
         shim = """
         const files = """ + json.dumps(data) + """;
+        window.fixtureFiles = files;
         let listener;
         window.chrome ??= {};
         window.chrome.runtime = {
           onMessage:{addListener(fn){listener=fn}},
-          getURL(path){return path},
+          getURL(path){return path.endsWith(".webp") ? files[path] : path},
           sendMessage(message){return new Promise(resolve => listener(message,{},resolve))}
         };
-        const fetch = async path => ({ok:!!files[path], json:async()=>files[path],text:async()=>files[path]});
+        const fetch = async path => ({ok:!!files[path], status:files[path]?200:404,
+          json:async()=>files[path],text:async()=>files[path]});
         """ + (ROOT / "background.js").read_text()
         scripts = (ROOT / "player.js").read_text() + (ROOT / "content.js").read_text()
         style = (ROOT / "styles.css").read_text()
@@ -241,8 +251,41 @@ with tempfile.TemporaryDirectory() as profile, sync_playwright() as pw:
     toggle.click()
     expect(page.locator("[data-track-load]")).to_be_hidden()
     navigate("unknown-problem")
-    expect(toggle).to_have_count(0)
+    expect(toggle).to_have_text("Simplify")
+    toggle.press("Enter")
+    expect(toggle).to_have_text("Dismiss")
+    expect(toggle).to_have_attribute("aria-expanded", "true")
     expect(page.locator("[data-track-load]")).to_be_visible()
+    expect(host.get_by_role("status")).to_have_text("Sorry, not available. You’re on your own!")
+    host.locator("img").evaluate("el => el.decode()")
+    contribute = host.get_by_role("link", name="Contribute simplified version", exact=True)
+    expect(contribute).to_have_attribute("href", "https://github.com/TRevanth29/LeetLite")
+    expect(contribute).to_have_attribute("target", "_blank")
+    page.keyboard.press("Tab")
+    expect(contribute).to_be_focused()
+    assert contribute.evaluate("el => getComputedStyle(el).outlineStyle !== 'none'")
+    for theme, width in [("dark", 580), ("light", 240)]:
+        page.evaluate("theme => document.documentElement.className = theme", theme)
+        page.set_viewport_size({"width": width, "height": 640})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert contribute.evaluate("el => getComputedStyle(el).whiteSpace === 'nowrap'")
+    toggle.click()
+    expect(host).to_be_hidden()
+    expect(toggle).to_have_attribute("aria-expanded", "false")
+    # A contribution for the same URL must work without a second support list.
+    added = extension / "problems" / "unknown-problem.json"
+    lesson = json.loads((ROOT / "problems" / "two-sum.json").read_text())
+    lesson["title"] = "New contribution"
+    added.write_text(json.dumps(lesson))
+    if os.getenv("FIXTURE_RUNTIME"):
+        page.evaluate("data => window.fixtureFiles['problems/unknown-problem.json'] = data", lesson)
+    toggle.click()
+    expect(host.locator("section")).to_have_attribute("aria-label", "New contribution walkthrough")
+    expect(host.locator(".leetlite-missing")).to_have_count(0)
+    expect(page.locator("[data-track-load]")).to_be_hidden()
+    added.unlink()
+    print("Missing lesson, contribution link and newly added lesson passed")
+    page.set_viewport_size({"width": 580, "height": 800})
     page.evaluate("""() => {
       for (const slug of ['two-sum','3sum','sort-colors'])
         history.pushState({}, '', '/problems/'+slug+'/');
