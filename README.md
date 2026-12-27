@@ -89,6 +89,10 @@ python tests/browser.py
 The default test loads the unpacked extension and intercepts LeetCode requests with controlled HTML. Set `CHROMIUM` to use a specific Chromium executable. For Chromium Headless Shell, set `FIXTURE_RUNTIME=1` to simulate extension messaging and package access. This mode exercises the scripts and UI but does not verify Chrome extension APIs. Both modes are offline tests. Before releasing, check one supported problem, one unsupported problem and navigation between them on the live site.
 
 
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md) for the extension's site access, local processing, storage and network behavior.
+
 ## License
 
 LeetLite's original project materials are licensed under the [MIT License](LICENSE). Third-party names, marks and content remain subject to their respective rights. LeetLite is an independent project and is not an official LeetCode product.
