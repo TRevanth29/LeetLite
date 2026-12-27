@@ -2,6 +2,12 @@
 
 Pick a problem from Striver’s A2Z sheet that has a matching LeetCode page. Write your own example, text and diagrams. Explain the task and common mistakes without giving away the algorithm. Include the A2Z topic and LeetCode link in the pull request.
 
+## Content and licensing
+
+Contributions must be your own work or material you have permission to submit under the [MIT License](LICENSE). Write independent explanations, choose your own example inputs and create your own diagrams. Link to the LeetCode problem and relevant learning resources. Do not copy problem statements, editorials, screenshots, logos, illustrations or other third-party assets without permission. Identify the source and applicable license of any permitted third-party material, and discuss it with the maintainer before including it.
+
+Avoid including API keys, credentials, personal information or private account details in commits, issues, or attachments.
+
 ## One file per problem
 
 Copy `problems/two-sum.json` or `problems/rotate-image.json` to `problems/<slug>.json`. The slug is the part of the URL after `/problems/` and before the next slash. The popup counts every new slug-named JSON file automatically when it is installed. Keep a unique positive `order` number for the reading order, a short `topic`, a `title` and at least two `steps`.
