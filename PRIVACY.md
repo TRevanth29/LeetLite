@@ -34,7 +34,7 @@ There is no persistent user database, `chrome.storage`, local storage, session s
 
 ## Network requests and third-party services
 
-The extension's `fetch()` calls read packaged lesson JSON, `player.css` and the contribution sample from its own extension origin. The mascot and other images, icons, scripts and styles used by LeetLite are bundled locally. No remote lesson endpoint, AI service, advertising script, tracking pixel, analytics service, telemetry upload or other extension-operated network destination is present in the reviewed runtime code.
+The extension's `fetch()` calls read packaged lesson JSON, `player.css` and the contribution sample from its own extension origin. The mascot and other images, icons, scripts and styles used by LeetLite are bundled locally. The extension's content security policy restricts extension-page and service-worker network connections to its own origin. No remote lesson endpoint, AI service, advertising script, tracking pixel, analytics service, telemetry upload or other extension-operated network destination is present in the reviewed runtime code.
 
 The contribution links open this project's GitHub repository or contribution guide when clicked. The extension does not attach the current problem slug, statement or user data to those links. Visiting GitHub is a separate web navigation handled by the browser and GitHub. GitHub's own data handling and any information a user chooses to submit there are covered by [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 

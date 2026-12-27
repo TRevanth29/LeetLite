@@ -1,0 +1,26 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crx
+credentials.json
+secrets.json
+
+# Browser profiles, dependencies and test output
+chrome-profile/
+chromium-profile/
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+playwright-report/
+test-results/
+*.log
+
+# Local build archives and operating system files
+*.zip
+.DS_Store

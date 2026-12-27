@@ -20,6 +20,9 @@
     }
   },
   "background": { "service_worker": "background.js" },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'self'; base-uri 'none'"
+  },
   "web_accessible_resources": [{
     "resources": ["icons/leetkit.webp"],
     "matches": ["https://leetcode.com/*"]
