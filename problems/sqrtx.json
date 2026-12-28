@@ -1,0 +1,64 @@
+{
+  "title": "Sqrt(x)",
+  "topic": "Binary Search",
+  "order": 36,
+  "steps": [
+    {
+      "heading": "Find the whole-number square root",
+      "caption": "For thirty, find the largest nonnegative integer whose square does not exceed thirty. The result is an integer, even when the exact root is not.",
+      "label": "Candidate roots",
+      "values": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "fact": "Input = 30"
+    },
+    {
+      "heading": "Five fits",
+      "caption": "Five times five is twenty-five. That does not exceed thirty, so five is an acceptable candidate.",
+      "label": "Candidate roots",
+      "values": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "fact": "5 × 5 = 25",
+      "focus": [
+        2
+      ]
+    },
+    {
+      "heading": "Six is too large",
+      "caption": "Six times six is thirty-six, which exceeds thirty. No larger integer can fit either.",
+      "label": "Candidate roots",
+      "values": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "fact": "6 × 6 = 36 > 30",
+      "reject": [
+        3
+      ],
+      "focus": [
+        2
+      ]
+    },
+    {
+      "heading": "Round down",
+      "caption": "Thirty is between twenty-five and thirty-six. Five is the largest integer whose square fits; do not round up to six.",
+      "label": "Return value",
+      "values": [
+        5
+      ],
+      "fact": "Return 5",
+      "focus": [
+        0
+      ]
+    }
+  ]
+}

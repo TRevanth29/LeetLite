@@ -1,0 +1,85 @@
+{
+  "title": "Search in Rotated Sorted Array II",
+  "topic": "Binary Search",
+  "order": 32,
+  "steps": [
+    {
+      "heading": "This rotated row allows repeats",
+      "caption": "This row could come from rotating an ascending row that contains duplicates. Your task is only to decide whether the target appears.",
+      "label": "Rotated input",
+      "values": [
+        5,
+        5,
+        8,
+        11,
+        2,
+        5
+      ],
+      "fact": "Target = 5",
+      "indices": true
+    },
+    {
+      "heading": "Multiple matches are fine",
+      "caption": "Five appears at three different positions, including both ends. Any one occurrence makes the answer true.",
+      "label": "Rotated input",
+      "values": [
+        5,
+        5,
+        8,
+        11,
+        2,
+        5
+      ],
+      "fact": "5 occurs 3 times",
+      "indices": true,
+      "focus": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "heading": "Return a yes-or-no result",
+      "caption": "Unlike the version with distinct values, this problem asks for a boolean rather than an index or a list of matching positions.",
+      "label": "Rotated input",
+      "values": [
+        5,
+        5,
+        8,
+        11,
+        2,
+        5
+      ],
+      "fact": "Return true",
+      "indices": true,
+      "focus": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "heading": "An absent target",
+      "caption": "Six does not occur anywhere in this rotated row. Duplicates of other numbers do not count.",
+      "label": "Rotated input",
+      "values": [
+        5,
+        5,
+        8,
+        11,
+        2,
+        5
+      ],
+      "fact": "Target = 6 • return false",
+      "indices": true,
+      "dim": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

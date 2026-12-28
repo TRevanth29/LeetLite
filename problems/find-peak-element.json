@@ -1,0 +1,87 @@
+{
+  "title": "Find Peak Element",
+  "topic": "Binary Search",
+  "order": 35,
+  "steps": [
+    {
+      "heading": "Look for a local high point",
+      "caption": "A peak is a tile strictly larger than its immediate neighbours. You may return the position of any peak.",
+      "label": "Input",
+      "values": [
+        2,
+        7,
+        11,
+        6,
+        9,
+        4
+      ],
+      "fact": "Goal: any peak index",
+      "indices": true
+    },
+    {
+      "heading": "Eleven is a peak",
+      "caption": "Eleven is larger than the seven on its left and the six on its right. Its position is two.",
+      "label": "Input",
+      "values": [
+        2,
+        7,
+        11,
+        6,
+        9,
+        4
+      ],
+      "fact": "7 < 11 > 6",
+      "indices": true,
+      "focus": [
+        2
+      ],
+      "dim": [
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "heading": "Nine is another valid peak",
+      "caption": "Nine is smaller than eleven, but is larger than the six and four directly beside it. A peak need not be the largest value overall.",
+      "label": "Input",
+      "values": [
+        2,
+        7,
+        11,
+        6,
+        9,
+        4
+      ],
+      "fact": "6 < 9 > 4",
+      "indices": true,
+      "focus": [
+        4
+      ],
+      "dim": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Any one valid position works",
+      "caption": "Either position two or position four is acceptable. Return one index, not both values. At an end of the row, the missing neighbour counts as smaller than every value.",
+      "label": "Input",
+      "values": [
+        2,
+        7,
+        11,
+        6,
+        9,
+        4
+      ],
+      "fact": "Return 2 or 4",
+      "indices": true,
+      "focus": [
+        2,
+        4
+      ]
+    }
+  ]
+}

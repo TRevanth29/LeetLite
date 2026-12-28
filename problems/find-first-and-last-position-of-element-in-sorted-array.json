@@ -1,0 +1,91 @@
+{
+  "title": "Find First and Last Position of Element in Sorted Array",
+  "topic": "Binary Search",
+  "order": 30,
+  "steps": [
+    {
+      "heading": "Locate the entire group",
+      "caption": "The sorted row contains three copies of four. Return the positions of the first and last copies.",
+      "label": "Input",
+      "values": [
+        1,
+        4,
+        4,
+        4,
+        8,
+        11
+      ],
+      "fact": "Target = 4",
+      "indices": true
+    },
+    {
+      "heading": "One matching tile is not enough",
+      "caption": "Index two contains four, but there are matching tiles on each side of it. Both ends of the group matter.",
+      "label": "Input",
+      "values": [
+        1,
+        4,
+        4,
+        4,
+        8,
+        11
+      ],
+      "fact": "Index 2 is not a boundary",
+      "indices": true,
+      "reject": [
+        2
+      ],
+      "focus": [
+        1,
+        3
+      ]
+    },
+    {
+      "heading": "Read the outer positions",
+      "caption": "The earliest four is at index one, and the latest four is at index three. These are the two endpoints, not the count.",
+      "label": "Input",
+      "values": [
+        1,
+        4,
+        4,
+        4,
+        8,
+        11
+      ],
+      "fact": "Return [1, 3]",
+      "indices": true,
+      "focus": [
+        1,
+        3
+      ],
+      "dim": [
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "heading": "No matching value",
+      "caption": "Searching for six finds no matching tile. Both endpoint positions must indicate that the target is absent.",
+      "label": "Input",
+      "values": [
+        1,
+        4,
+        4,
+        4,
+        8,
+        11
+      ],
+      "fact": "Target = 6 • return [-1, -1]",
+      "indices": true,
+      "dim": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

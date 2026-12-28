@@ -28,10 +28,10 @@ The popup recounts the slug-named JSON files in `problems/` every time it opens.
 
 ## Coverage
 
-The first collection follows the Arrays section of [Striver’s A2Z DSA Sheet](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet). The [community mapping](https://github.com/divyansh1502/Striver-A2Z-DSA-Sheet/blob/main/03-Arrays/Arrays_Ques.md) helped match problems. Each walkthrough uses the LeetCode version, including right rotation in Rotate Array, spare capacity in Merge Sorted Array and duplicate-first output in Set Mismatch. Problems without a lesson keep their original page.
+The first collection follows the Arrays section of [Striver’s A2Z DSA Sheet](https://takeuforward.org/prep-hub/strivers-a2z-dsa-sheet). The [community mapping](https://github.com/divyansh1502/Striver-A2Z-DSA-Sheet/blob/main/03-Arrays/Arrays_Ques.md) helped match problems. Each walkthrough uses the LeetCode version, including right rotation in Rotate Array, spare capacity in Merge Sorted Array and duplicate-first output in Set Mismatch. The second collection covers ten problems from the Binary Search section. Problems without a lesson keep their original page.
 
 <details>
-<summary>Browse the initial 27 lessons</summary>
+<summary>Arrays (27 lessons)</summary>
 
 - [Remove Duplicates from Sorted Array](https://leetcode.com/problems/remove-duplicates-from-sorted-array/description/)
 - [Rotate Array](https://leetcode.com/problems/rotate-array/description/)
@@ -60,6 +60,21 @@ The first collection follows the Arrays section of [Striver’s A2Z DSA Sheet](h
 - [Set Mismatch](https://leetcode.com/problems/set-mismatch/description/)
 - [Reverse Pairs](https://leetcode.com/problems/reverse-pairs/description/)
 - [Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/description/)
+</details>
+
+<details>
+<summary>Binary Search (10 lessons)</summary>
+
+- [Binary Search](https://leetcode.com/problems/binary-search/description/)
+- [Search Insert Position](https://leetcode.com/problems/search-insert-position/description/)
+- [Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/description/)
+- [Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/description/)
+- [Search in Rotated Sorted Array II](https://leetcode.com/problems/search-in-rotated-sorted-array-ii/description/)
+- [Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/description/)
+- [Single Element in a Sorted Array](https://leetcode.com/problems/single-element-in-a-sorted-array/description/)
+- [Find Peak Element](https://leetcode.com/problems/find-peak-element/description/)
+- [Sqrt(x)](https://leetcode.com/problems/sqrtx/description/)
+- [Koko Eating Bananas](https://leetcode.com/problems/koko-eating-bananas/description/)
 </details>
 
 ## How it works

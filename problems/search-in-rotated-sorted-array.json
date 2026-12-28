@@ -1,0 +1,88 @@
+{
+  "title": "Search in Rotated Sorted Array",
+  "topic": "Binary Search",
+  "order": 31,
+  "steps": [
+    {
+      "heading": "A sorted row can wrap around",
+      "caption": "Imagine the original ascending row beginning at two. Moving a block from its end to the front produces this rotated row. Values are distinct.",
+      "label": "Rotated input",
+      "values": [
+        12,
+        17,
+        23,
+        2,
+        6,
+        9
+      ],
+      "fact": "Target = 6",
+      "indices": true
+    },
+    {
+      "heading": "Find the value in the new row",
+      "caption": "The jump from twenty-three down to two is where the order wraps. Six is present after that jump.",
+      "label": "Rotated input",
+      "values": [
+        12,
+        17,
+        23,
+        2,
+        6,
+        9
+      ],
+      "fact": "6 sits at index 4",
+      "indices": true,
+      "focus": [
+        4
+      ]
+    },
+    {
+      "heading": "Use the current positions",
+      "caption": "Return the position in the given rotated array. Do not return its position in the imagined sorted array.",
+      "label": "Rotated input",
+      "values": [
+        12,
+        17,
+        23,
+        2,
+        6,
+        9
+      ],
+      "fact": "Return 4",
+      "indices": true,
+      "focus": [
+        4
+      ],
+      "dim": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "heading": "Absent values still have no index",
+      "caption": "For a target of ten, no tile equals ten. Rotation does not create any new values.",
+      "label": "Rotated input",
+      "values": [
+        12,
+        17,
+        23,
+        2,
+        6,
+        9
+      ],
+      "fact": "Target = 10 • return -1",
+      "indices": true,
+      "dim": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

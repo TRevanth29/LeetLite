@@ -1,0 +1,93 @@
+{
+  "title": "Single Element in a Sorted Array",
+  "topic": "Binary Search",
+  "order": 34,
+  "steps": [
+    {
+      "heading": "Every value has a partner except one",
+      "caption": "The row is sorted. Each distinct value appears exactly twice, except for one value that appears once. Find that lonely value.",
+      "label": "Input",
+      "values": [
+        2,
+        2,
+        6,
+        6,
+        9,
+        12,
+        12
+      ],
+      "fact": "Goal: the unpaired value",
+      "indices": true
+    },
+    {
+      "heading": "Pairs do not qualify",
+      "caption": "Both twos, both sixes and both twelves have matching partners. None of those values can be the result.",
+      "label": "Paired tiles",
+      "values": [
+        2,
+        2,
+        6,
+        6,
+        9,
+        12,
+        12
+      ],
+      "fact": "2, 6 and 12 each occur twice",
+      "indices": true,
+      "dim": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "heading": "Nine is alone",
+      "caption": "There is only one nine in the entire array. It is the only value without a matching tile.",
+      "label": "Input",
+      "values": [
+        2,
+        2,
+        6,
+        6,
+        9,
+        12,
+        12
+      ],
+      "fact": "9 occurs once",
+      "indices": true,
+      "focus": [
+        4
+      ],
+      "dim": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "heading": "Return the unpaired value",
+      "caption": "Nine is stored at position four. Return the number nine itself rather than its index.",
+      "label": "Input",
+      "values": [
+        2,
+        2,
+        6,
+        6,
+        9,
+        12,
+        12
+      ],
+      "fact": "Return 9",
+      "indices": true,
+      "focus": [
+        4
+      ]
+    }
+  ]
+}

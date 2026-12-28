@@ -1,0 +1,66 @@
+{
+  "title": "Koko Eating Bananas",
+  "topic": "Binary Search",
+  "order": 37,
+  "steps": [
+    {
+      "heading": "Finish the piles before the deadline",
+      "caption": "There are three piles of bananas and six hours available. Choose the smallest whole-number eating speed that finishes every pile within six hours.",
+      "label": "Bananas per pile",
+      "values": [
+        5,
+        8,
+        9
+      ],
+      "fact": "Hours available = 6"
+    },
+    {
+      "heading": "Each hour belongs to one pile",
+      "caption": "At a speed of three, five bananas take two hours, eight take three, and nine take three. Leftover eating capacity cannot be used on a different pile in the same hour.",
+      "label": "Hours per pile at speed 3",
+      "values": [
+        2,
+        3,
+        3
+      ],
+      "fact": "2 + 3 + 3 = 8 hours",
+      "reject": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Four is still too slow",
+      "caption": "At speed four, the piles take two, two and three hours. Seven hours misses the deadline.",
+      "label": "Hours per pile at speed 4",
+      "values": [
+        2,
+        2,
+        3
+      ],
+      "fact": "2 + 2 + 3 = 7 hours",
+      "reject": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Five finishes on time",
+      "caption": "At speed five the piles take one, two and two hours. Five hours fits the deadline. Every smaller whole-number speed takes at least seven hours, so five is the smallest valid speed.",
+      "label": "Hours per pile at speed 5",
+      "values": [
+        1,
+        2,
+        2
+      ],
+      "fact": "1 + 2 + 2 = 5 hours • return 5",
+      "focus": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

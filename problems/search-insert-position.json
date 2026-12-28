@@ -1,0 +1,73 @@
+{
+  "title": "Search Insert Position",
+  "topic": "Binary Search",
+  "order": 29,
+  "steps": [
+    {
+      "heading": "Find the target's sorted position",
+      "caption": "Imagine inserting ten into this sorted row. The new row should still go from smallest to largest.",
+      "label": "Input",
+      "values": [
+        3,
+        8,
+        12,
+        19
+      ],
+      "fact": "Target = 10",
+      "indices": true
+    },
+    {
+      "heading": "Choose the correct gap",
+      "caption": "Ten belongs after eight and before twelve. Twelve is currently at index two, so that is the insertion index.",
+      "label": "Input",
+      "values": [
+        3,
+        8,
+        12,
+        19
+      ],
+      "fact": "8 < 10 < 12",
+      "indices": true,
+      "focus": [
+        1,
+        2
+      ]
+    },
+    {
+      "heading": "Return the position, not a new array",
+      "caption": "The imagined row shows why index two works. Your function only returns that index; it does not need to insert anything.",
+      "label": "Imagined insertion",
+      "values": [
+        3,
+        8,
+        10,
+        12,
+        19
+      ],
+      "fact": "Return 2",
+      "indices": true,
+      "focus": [
+        2
+      ]
+    },
+    {
+      "heading": "A value beyond the end",
+      "caption": "If the target is twenty-five, it belongs after every existing tile. The insertion index equals the length, four.",
+      "label": "Input",
+      "values": [
+        3,
+        8,
+        12,
+        19
+      ],
+      "fact": "Target = 25 • return 4",
+      "indices": true,
+      "dim": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

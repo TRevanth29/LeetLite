@@ -1,0 +1,85 @@
+{
+  "title": "Find Minimum in Rotated Sorted Array",
+  "topic": "Binary Search",
+  "order": 33,
+  "steps": [
+    {
+      "heading": "Find the smallest value",
+      "caption": "This was an ascending row of distinct numbers before a rotation. Find its smallest value in the given arrangement.",
+      "label": "Rotated input",
+      "values": [
+        13,
+        19,
+        24,
+        4,
+        7
+      ],
+      "fact": "Goal: minimum value",
+      "indices": true
+    },
+    {
+      "heading": "The first tile is not always smallest",
+      "caption": "Thirteen starts the row, but the row wraps from twenty-four to four. Four is smaller than every other tile.",
+      "label": "Rotated input",
+      "values": [
+        13,
+        19,
+        24,
+        4,
+        7
+      ],
+      "fact": "24 > 4",
+      "indices": true,
+      "focus": [
+        3
+      ],
+      "reject": [
+        0
+      ]
+    },
+    {
+      "heading": "Return the value",
+      "caption": "The smallest tile is at index three. Return its value, four, rather than its position.",
+      "label": "Rotated input",
+      "values": [
+        13,
+        19,
+        24,
+        4,
+        7
+      ],
+      "fact": "Return 4",
+      "indices": true,
+      "focus": [
+        3
+      ],
+      "dim": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "heading": "A row with no visible wrap",
+      "caption": "An already ascending row also qualifies. Its smallest value is seven at position zero, so the answer is seven, not zero.",
+      "label": "Input",
+      "values": [
+        7,
+        11,
+        16,
+        22
+      ],
+      "fact": "Return 7",
+      "indices": true,
+      "focus": [
+        0
+      ],
+      "dim": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

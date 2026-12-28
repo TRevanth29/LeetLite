@@ -1,0 +1,79 @@
+{
+  "title": "Binary Search",
+  "topic": "Binary Search",
+  "order": 28,
+  "steps": [
+    {
+      "heading": "Find a value in a sorted row",
+      "caption": "The row is ordered from smallest to largest. Your task is to locate the value fourteen, not to sort the array.",
+      "label": "Input",
+      "values": [
+        2,
+        5,
+        9,
+        14,
+        18
+      ],
+      "fact": "Target = 14",
+      "indices": true
+    },
+    {
+      "heading": "Value and position are different",
+      "caption": "Fourteen is the large number in the highlighted tile. The number below it is its zero-based position.",
+      "label": "Input",
+      "values": [
+        2,
+        5,
+        9,
+        14,
+        18
+      ],
+      "fact": "14 sits at index 3",
+      "indices": true,
+      "focus": [
+        3
+      ]
+    },
+    {
+      "heading": "Return an index",
+      "caption": "The result is the position of the target, not the target itself. Nothing in the array changes.",
+      "label": "Input",
+      "values": [
+        2,
+        5,
+        9,
+        14,
+        18
+      ],
+      "fact": "Return 3",
+      "indices": true,
+      "focus": [
+        3
+      ],
+      "dim": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "heading": "What if the target is absent?",
+      "caption": "Now look for ten. No tile holds ten, even though nine and fourteen surround it. Report that there is no match.",
+      "label": "Input",
+      "values": [
+        2,
+        5,
+        9,
+        14,
+        18
+      ],
+      "fact": "Target = 10 • return -1",
+      "indices": true,
+      "reject": [
+        2,
+        3
+      ]
+    }
+  ]
+}
